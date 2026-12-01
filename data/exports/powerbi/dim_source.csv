@@ -1,0 +1,6 @@
+source_id,source_name,url,license
+WB,Banco Mundial - World Development Indicators,https://api.worldbank.org/v2,CC BY 4.0
+BIS,Bank for International Settlements - Data Portal (SDMX),https://stats.bis.org/api/v2,BIS terms of use
+OECD,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,https://sdmx.oecd.org/public/rest,CC BY 4.0
+IMF,Fondo Monetario Internacional - World Economic Outlook (SDMX),https://api.imf.org/external/sdmx/2.1,"© FMI, uso con atribución (términos imf.org/external/terms.htm)"
+DATOSGOV,datos.gov.co (Superfinanciera) - TRM diaria,https://www.datos.gov.co/resource/32sa-8pi3.json,Datos abiertos Colombia

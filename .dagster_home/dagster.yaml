@@ -1,0 +1,8 @@
+# Una sola corrida a la vez: DuckDB admite un único escritor
+run_coordinator:
+  module: dagster.core.run_coordinator
+  class: QueuedRunCoordinator
+  config:
+    max_concurrent_runs: 1
+telemetry:
+  enabled: false

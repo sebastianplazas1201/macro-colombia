@@ -1,0 +1,19 @@
+name: macro_colombia
+version: "1.0.0"
+config-version: 2
+profile: macro_colombia
+model-paths: ["models"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target"]
+models:
+  macro_colombia:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+    analytics:
+      +materialized: table
+      +schema: analytics

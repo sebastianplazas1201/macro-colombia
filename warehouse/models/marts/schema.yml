@@ -1,0 +1,35 @@
+version: 2
+models:
+  - name: fact_observation
+    description: Valor vigente de cada indicador x país x período, con la release que lo originó.
+    columns:
+      - name: indicator_id
+        tests: [not_null, {relationships: {to: ref('dim_indicator'), field: indicator_id}}]
+      - name: country_iso3
+        tests: [not_null, {relationships: {to: ref('dim_country'), field: country_iso3}}]
+      - name: freq
+        tests: [{accepted_values: {values: ['A', 'Q', 'M', 'D']}}]
+      - name: value
+        tests: [not_null]
+      - name: release_id
+        description: Llave hacia source_release (trazabilidad de origen).
+        tests: [not_null, {relationships: {to: ref('source_release'), field: release_id}}]
+  - name: dim_indicator
+    columns:
+      - name: indicator_id
+        tests: [unique, not_null]
+  - name: dim_country
+    columns:
+      - name: country_iso3
+        tests: [unique, not_null]
+  - name: source_release
+    description: Registro de cada publicación extraída (URL, marcador de la fuente, SHA-256, crudo).
+    columns:
+      - name: release_id
+        tests: [unique, not_null]
+      - name: sha256
+        tests: [not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]

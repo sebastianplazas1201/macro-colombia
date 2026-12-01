@@ -1,0 +1,15 @@
+country_iso3,country_iso2,country_name,region,currency,is_focus
+COL,CO,Colombia,Suramérica,COP,True
+ARG,AR,Argentina,Suramérica,ARS,False
+BOL,BO,Bolivia,Suramérica,BOB,False
+BRA,BR,Brasil,Suramérica,BRL,False
+CHL,CL,Chile,Suramérica,CLP,False
+ECU,EC,Ecuador,Suramérica,USD,False
+GUY,GY,Guyana,Suramérica,GYD,False
+PRY,PY,Paraguay,Suramérica,PYG,False
+PER,PE,Perú,Suramérica,PEN,False
+SUR,SR,Surinam,Suramérica,SRD,False
+URY,UY,Uruguay,Suramérica,UYU,False
+VEN,VE,Venezuela,Suramérica,VES,False
+MEX,MX,México,Referencia,MXN,False
+LCN,ZJ,América Latina y Caribe (agregado BM),Agregado,USD,False

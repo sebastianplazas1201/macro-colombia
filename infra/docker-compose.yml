@@ -1,0 +1,52 @@
+# Uso:  docker compose -f infra/docker-compose.yml up --build
+#   web + API  -> http://localhost:8000      Dagster -> http://localhost:3000
+# Perfil "prod" agrega PostgreSQL (warehouse con DBT_TARGET=prod) y MinIO (bronze en objeto, compatible S3).
+name: macro-colombia
+
+x-app: &app
+  build: { context: .., dockerfile: infra/Dockerfile }
+  env_file:
+    - path: ../.env          # opcional: sin él no hay asistente IA ni alertas
+      required: false
+  volumes:
+    - data:/app/data
+    - logs:/app/logs
+
+services:
+  dagster:
+    <<: *app
+    command: ["dagster", "dev", "-h", "0.0.0.0", "-p", "3000", "-m", "macro_pipeline.definitions"]
+    ports: ["3000:3000"]
+    restart: unless-stopped
+
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+    environment:
+      CORS_ORIGINS: http://localhost:8000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+
+  postgres:
+    profiles: ["prod"]
+    image: postgres:16.4
+    environment:
+      POSTGRES_DB: macro
+      POSTGRES_USER: macro
+      POSTGRES_PASSWORD: ${PGPASSWORD:-cambiar-en-.env}
+    volumes: [pg:/var/lib/postgresql/data]
+    ports: ["5432:5432"]
+
+  minio:
+    profiles: ["prod"]
+    image: minio/minio:RELEASE.2024-10-13T13-34-11Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-macro}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-cambiar-en-.env}
+    volumes: [minio:/data]
+    ports: ["9000:9000", "9001:9001"]
+
+volumes: { data: {}, logs: {}, pg: {}, minio: {} }

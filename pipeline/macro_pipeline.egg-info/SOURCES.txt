@@ -1,0 +1,14 @@
+pyproject.toml
+macro_pipeline/__init__.py
+macro_pipeline/datasets.py
+macro_pipeline/definitions.py
+macro_pipeline/exports.py
+macro_pipeline/http.py
+macro_pipeline/parsers.py
+macro_pipeline/releases.py
+macro_pipeline/settings.py
+macro_pipeline/warehouse.py
+macro_pipeline.egg-info/PKG-INFO
+macro_pipeline.egg-info/SOURCES.txt
+macro_pipeline.egg-info/dependency_links.txt
+macro_pipeline.egg-info/top_level.txt

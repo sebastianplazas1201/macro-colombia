@@ -1,0 +1,74 @@
+indicator_id,indicator_name,unit,topic,freq,source_id,source_code,dataset_id,source_name,license
+GDP_USD,PIB (USD corrientes),USD,PIB,A,WB,NY.GDP.MKTP.CD,wb_gdp_usd,Banco Mundial - World Development Indicators,CC BY 4.0
+GDP_GROWTH,Crecimiento del PIB real,%,PIB,A,WB,NY.GDP.MKTP.KD.ZG,wb_gdp_growth,Banco Mundial - World Development Indicators,CC BY 4.0
+GDP_PC_USD,PIB per cápita (USD corrientes),USD,PIB,A,WB,NY.GDP.PCAP.CD,wb_gdp_pc_usd,Banco Mundial - World Development Indicators,CC BY 4.0
+GDP_PC_PPP,PIB per cápita PPA (USD internac.),USD,PIB,A,WB,NY.GDP.PCAP.PP.CD,wb_gdp_pc_ppp,Banco Mundial - World Development Indicators,CC BY 4.0
+CPI_ANNUAL,Inflación anual (IPC promedio),%,Inflación,A,WB,FP.CPI.TOTL.ZG,wb_cpi_annual,Banco Mundial - World Development Indicators,CC BY 4.0
+FDI_USD,IED neta - entradas (USD),USD,IED,A,WB,BX.KLT.DINV.CD.WD,wb_fdi_usd,Banco Mundial - World Development Indicators,CC BY 4.0
+FDI_GDP,IED neta - entradas (% PIB),%,IED,A,WB,BX.KLT.DINV.WD.GD.ZS,wb_fdi_gdp,Banco Mundial - World Development Indicators,CC BY 4.0
+FX_OFFICIAL,Tasa de cambio oficial (LCU por USD),LCU,Tasa de cambio,A,WB,PA.NUS.FCRF,wb_fx_official,Banco Mundial - World Development Indicators,CC BY 4.0
+VA_AGR,Agricultura (% PIB),%,Sectores,A,WB,NV.AGR.TOTL.ZS,wb_va_agr,Banco Mundial - World Development Indicators,CC BY 4.0
+VA_IND,Industria incl. construcción (% PIB),%,Sectores,A,WB,NV.IND.TOTL.ZS,wb_va_ind,Banco Mundial - World Development Indicators,CC BY 4.0
+VA_MANUF,Manufactura (% PIB),%,Sectores,A,WB,NV.IND.MANF.ZS,wb_va_manuf,Banco Mundial - World Development Indicators,CC BY 4.0
+VA_SERV,Servicios (% PIB),%,Sectores,A,WB,NV.SRV.TOTL.ZS,wb_va_serv,Banco Mundial - World Development Indicators,CC BY 4.0
+DEM_HH,Consumo de hogares (% PIB),%,Demanda,A,WB,NE.CON.PRVT.ZS,wb_dem_hh,Banco Mundial - World Development Indicators,CC BY 4.0
+DEM_GOV,Consumo del gobierno (% PIB),%,Demanda,A,WB,NE.CON.GOVT.ZS,wb_dem_gov,Banco Mundial - World Development Indicators,CC BY 4.0
+DEM_INV,Formación bruta de capital (% PIB),%,Demanda,A,WB,NE.GDI.TOTL.ZS,wb_dem_inv,Banco Mundial - World Development Indicators,CC BY 4.0
+DEM_EXP,Exportaciones (% PIB),%,Demanda,A,WB,NE.EXP.GNFS.ZS,wb_dem_exp,Banco Mundial - World Development Indicators,CC BY 4.0
+DEM_IMP,Importaciones (% PIB),%,Demanda,A,WB,NE.IMP.GNFS.ZS,wb_dem_imp,Banco Mundial - World Development Indicators,CC BY 4.0
+UNEMP,Desempleo (% fuerza laboral,%,Mercado laboral,A,WB,SL.UEM.TOTL.ZS,wb_unemp,Banco Mundial - World Development Indicators,CC BY 4.0
+POLICY_RATE,Tasa de política monetaria (fin de mes),%,Política monetaria,M,BIS,WS_CBPOL,bis_policy_rate,Bank for International Settlements - Data Portal (SDMX),BIS terms of use
+CPI_YOY,Inflación anual IPC (mensual),%,Inflación,M,BIS,WS_LONG_CPI,bis_cpi_yoy,Bank for International Settlements - Data Portal (SDMX),BIS terms of use
+CPI_INDEX,Índice de precios al consumidor (2010=100),idx,Inflación,M,BIS,WS_LONG_CPI,bis_cpi_index,Bank for International Settlements - Data Portal (SDMX),BIS terms of use
+FX_USD_AVG,Tasa de cambio vs USD (promedio mensual),LCU,Tasa de cambio,M,BIS,WS_XRU,bis_fx_usd_avg,Bank for International Settlements - Data Portal (SDMX),BIS terms of use
+QVA_A_REAL,"VA Agropecuario, silvicultura y pesca (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.A,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_A_NOM,"VA Agropecuario, silvicultura y pesca (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.A,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_BTE_C_REAL,"VA Minas, electricidad, gas y agua (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.BTE_C,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_BTE_C_NOM,"VA Minas, electricidad, gas y agua (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.BTE_C,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_C_REAL,"VA Industria manufacturera (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.C,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_C_NOM,"VA Industria manufacturera (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.C,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_F_REAL,"VA Construcción (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.F,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_F_NOM,"VA Construcción (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.F,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_GTI_REAL,"VA Comercio, transporte y alojamiento (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.GTI,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_GTI_NOM,"VA Comercio, transporte y alojamiento (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.GTI,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_J_REAL,"VA Información y comunicaciones (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.J,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_J_NOM,"VA Información y comunicaciones (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.J,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_K_REAL,"VA Actividades financieras y de seguros (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.K,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_K_NOM,"VA Actividades financieras y de seguros (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.K,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_L_REAL,"VA Actividades inmobiliarias (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.L,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_L_NOM,"VA Actividades inmobiliarias (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.L,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_M_N_REAL,"VA Actividades profesionales y de apoyo (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.M_N,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_M_N_NOM,"VA Actividades profesionales y de apoyo (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.M_N,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_OTQ_REAL,"VA Administración pública, educación y salud (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.OTQ,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_OTQ_NOM,"VA Administración pública, educación y salud (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.OTQ,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_RTU_REAL,"VA Artes, entretenimiento y otros servicios (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.RTU,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_RTU_NOM,"VA Artes, entretenimiento y otros servicios (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.RTU,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_D21X31_REAL,"VA Impuestos menos subvenciones (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.D21X31,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_D21X31_NOM,"VA Impuestos menos subvenciones (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.D21X31,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_TOTAL_REAL,"VA Valor agregado total (volumen encadenado, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.TOTAL,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QVA_TOTAL_NOM,"VA Valor agregado total (precios corrientes, miles de millones COP)",COP mm,Sectores,Q,OECD,B1G.TOTAL,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P3_REAL,"Consumo final total (volumen encadenado, miles de millones COP)",COP mm,Demanda,Q,OECD,P3,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P3_NOM,"Consumo final total (precios corrientes, miles de millones COP)",COP mm,Demanda,Q,OECD,P3,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P3HH_REAL,"Consumo de los hogares (volumen encadenado, miles de millones COP)",COP mm,Demanda,Q,OECD,P3HH,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P3HH_NOM,"Consumo de los hogares (precios corrientes, miles de millones COP)",COP mm,Demanda,Q,OECD,P3HH,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P3GOV_REAL,"Consumo del gobierno (volumen encadenado, miles de millones COP)",COP mm,Demanda,Q,OECD,P3GOV,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P3GOV_NOM,"Consumo del gobierno (precios corrientes, miles de millones COP)",COP mm,Demanda,Q,OECD,P3GOV,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P5_REAL,"Formación bruta de capital (incl. inventarios) (volumen encadenado, miles de millones COP)",COP mm,Demanda,Q,OECD,P5,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P5_NOM,"Formación bruta de capital (incl. inventarios) (precios corrientes, miles de millones COP)",COP mm,Demanda,Q,OECD,P5,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P51G_REAL,"Formación bruta de capital fijo (volumen encadenado, miles de millones COP)",COP mm,Demanda,Q,OECD,P51G,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P51G_NOM,"Formación bruta de capital fijo (precios corrientes, miles de millones COP)",COP mm,Demanda,Q,OECD,P51G,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P6_REAL,"Exportaciones (volumen encadenado, miles de millones COP)",COP mm,Demanda,Q,OECD,P6,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P6_NOM,"Exportaciones (precios corrientes, miles de millones COP)",COP mm,Demanda,Q,OECD,P6,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P7_REAL,"Importaciones (volumen encadenado, miles de millones COP)",COP mm,Demanda,Q,OECD,P7,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_P7_NOM,"Importaciones (precios corrientes, miles de millones COP)",COP mm,Demanda,Q,OECD,P7,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_B1GQ_REAL,"PIB (volumen encadenado, miles de millones COP)",COP mm,Demanda,Q,OECD,B1GQ,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+QDEM_B1GQ_NOM,"PIB (precios corrientes, miles de millones COP)",COP mm,Demanda,Q,OECD,B1GQ,oecd_qna_col,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+CCI,Índice de confianza del consumidor (OCDE,idx,Confianza,M,OECD,CCICP,oecd_confidence,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+BCI,Índice de confianza empresarial (OCDE,idx,Confianza,M,OECD,BCICP,oecd_confidence,OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza,CC BY 4.0
+WEO_GDP_GROWTH,Crecimiento del PIB real (FMI WEO),%,Proyecciones,A,IMF,NGDP_RPCH,imf_weo,Fondo Monetario Internacional - World Economic Outlook (SDMX),"© FMI, uso con atribución (términos imf.org/external/terms.htm)"
+WEO_CPI,Inflación promedio anual (FMI WEO),%,Proyecciones,A,IMF,PCPIPCH,imf_weo,Fondo Monetario Internacional - World Economic Outlook (SDMX),"© FMI, uso con atribución (términos imf.org/external/terms.htm)"
+WEO_UNEMP,Desempleo (FMI WEO),%,Proyecciones,A,IMF,LUR,imf_weo,Fondo Monetario Internacional - World Economic Outlook (SDMX),"© FMI, uso con atribución (términos imf.org/external/terms.htm)"
+WEO_CA_GDP,"Cuenta corriente, % PIB (FMI WEO)",%,Proyecciones,A,IMF,BCA_NGDPD,imf_weo,Fondo Monetario Internacional - World Economic Outlook (SDMX),"© FMI, uso con atribución (términos imf.org/external/terms.htm)"
+WEO_DEBT_GDP,"Deuda bruta del gobierno, % PIB (FMI WEO)",%,Proyecciones,A,IMF,GGXWDG_NGDP,imf_weo,Fondo Monetario Internacional - World Economic Outlook (SDMX),"© FMI, uso con atribución (términos imf.org/external/terms.htm)"
+WEO_LAST_ACTUAL,Último año observado (después = proyección FMI),año,Proyecciones,A,IMF,LATEST_ACTUAL_ANNUAL_DATA,imf_weo,Fondo Monetario Internacional - World Economic Outlook (SDMX),"© FMI, uso con atribución (términos imf.org/external/terms.htm)"
+TRM,"Tasa Representativa del Mercado (COP/USD, diaria)",COP,Tasa de cambio,D,DATOSGOV,32sa-8pi3,datosgov_trm,datos.gov.co (Superfinanciera) - TRM diaria,Datos abiertos Colombia

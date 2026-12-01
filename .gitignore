@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+# data/ se versiona para que el proyecto funcione al clonarlo (solo bitácoras locales fuera)
+data/releases/_requests/
+data/releases/_*.jsonl
+logs/
+.dagster_home/*
+!.dagster_home/dagster.yaml
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+web/node_modules/
+legacy_prototype/data/
+legacy_prototype/warehouse/
+legacy_prototype/logs/
+legacy_prototype/exports/
+.DS_Store
+.pytest_cache/

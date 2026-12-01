@@ -1,0 +1,90 @@
+/* Tokens de diseño: ÚNICA fuente de color/tipografía del sitio.
+   Paleta de partida con los valores públicos de PwC. Confirmar con el manual de marca
+   interno (portal de marca) antes de publicar. Fuente oficial y logo: portal de marca, no el sitio web. */
+:root {
+  /* Marca */
+  --brand: #d04a02;          /* naranja PwC: Colombia, acentos, titulares grandes */
+  --brand-strong: #a83c02;   /* texto naranja pequeño (contraste AA ≥ 4.5:1 sobre blanco) */
+  --brand-soft: rgba(208, 74, 2, 0.10);
+  --accent-tangerine: #eb8c00;
+  --accent-yellow: #ffb600;
+  --accent-rose: #db536a;
+  --accent-red: #e0301e;
+
+  /* Neutros */
+  --ink: #2d2d2d;
+  --ink-muted: #5f5f5f;      /* gris medio oscurecido para texto pequeño (AA) */
+  --grey: #7d7d7d;
+  --line: #dedede;
+  --surface: #ffffff;
+  --surface-2: #f6f6f6;
+  --bg: #ffffff;
+
+  /* Semáforo (separado de la marca: "naranja" = Colombia, no "alerta") */
+  --good: #1b7f4b;
+  --warn: #8a6d00;
+  --bad: #b3261e;
+  --good-bg: #e7f4ec;
+  --warn-bg: #fbf3d9;
+  --bad-bg: #fbe9e7;
+
+  /* Series de países pares (neutras para que Colombia resalte) */
+  --peer-1: #2d2d2d;
+  --peer-2: #7d7d7d;
+  --peer-3: #eb8c00;
+  --peer-4: #db536a;
+  --peer-5: #ffb600;
+  --peer-6: #a8a8a8;
+
+  --font: Arial, Helvetica, "Helvetica Neue", sans-serif; /* respaldo hasta tener la fuente oficial */
+  --radius: 4px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #f0641e;
+    --brand-strong: #ff8a4c;
+    --brand-soft: rgba(240, 100, 30, 0.16);
+    --ink: #ececec;
+    --ink-muted: #b4b4b4;
+    --grey: #9a9a9a;
+    --line: #3a3a3a;
+    --surface: #1f1f1f;
+    --surface-2: #262626;
+    --bg: #161616;
+    --good: #5cc48a;
+    --warn: #e0b84a;
+    --bad: #f07a6e;
+    --good-bg: #183324;
+    --warn-bg: #3a3116;
+    --bad-bg: #3d1d1a;
+    --peer-1: #d6d6d6;
+    --peer-2: #9a9a9a;
+    --peer-6: #6a6a6a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --brand: #f0641e;
+  --brand-strong: #ff8a4c;
+  --brand-soft: rgba(240, 100, 30, 0.16);
+  --ink: #ececec;
+  --ink-muted: #b4b4b4;
+  --grey: #9a9a9a;
+  --line: #3a3a3a;
+  --surface: #1f1f1f;
+  --surface-2: #262626;
+  --bg: #161616;
+  --good: #5cc48a;
+  --warn: #e0b84a;
+  --bad: #f07a6e;
+  --good-bg: #183324;
+  --warn-bg: #3a3116;
+  --bad-bg: #3d1d1a;
+  --peer-1: #d6d6d6;
+  --peer-2: #9a9a9a;
+  --peer-6: #6a6a6a;
+  color-scheme: dark;
+}

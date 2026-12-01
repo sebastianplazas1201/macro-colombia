@@ -1,0 +1,823 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.mc { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.mc-head { display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.mc-eyebrow { font-size: var(--cds-font-size-caption); letter-spacing: .08em; text-transform: uppercase; color: var(--color-fg-muted); margin: 0; }
+.mc-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.mc-lede { font-size: var(--cds-font-size-body); line-height: 1.55; max-width: 72ch; margin: 0; }
+.mc-lede b { font-variant-numeric: tabular-nums; }
+.mc-nav { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); }
+.mc-nav a { color: var(--color-fg-muted); text-decoration: none; border-bottom: 1px solid var(--color-border-line); padding-bottom: 2px; }
+.mc-nav a:hover, .mc-nav a:focus-visible { color: var(--color-fg); border-color: var(--color-fg); }
+.mc-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.mc-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-xs); min-width: 0; }
+.mc-kpi-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+.mc-kpi-value { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: 0; line-height: 1.15; }
+.mc-kpi-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; font-variant-numeric: tabular-nums; }
+.mc-good { color: var(--color-ok); } .mc-bad { color: var(--color-bad); } .mc-neutral { color: var(--color-fg-muted); }
+.mc-section { display: flex; flex-direction: column; gap: var(--cds-gap-md); scroll-margin-top: 16px; }
+.mc-section > h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; padding-top: var(--cds-pad-md); border-top: 1px solid var(--color-border-line); }
+.mc-section > p { margin: 0; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); line-height: 1.5; max-width: 80ch; }
+.mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--cds-gap-lg); }
+.mc-card { min-width: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.mc-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.mc-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; line-height: 1.45; }
+.mc-chart { min-height: 260px; position: relative; }
+.mc-chart.tall { min-height: 340px; }
+.mc-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: var(--cds-font-size-caption); color: var(--cds-text-secondary); margin-bottom: 6px; }
+.mc-key { display: inline-flex; align-items: center; gap: 6px; }
+.mc-key i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.mc-key i.box { height: 10px; width: 10px; opacity: .35; }
+.mc-wrap { position: relative; }
+.mc-wrap svg { display: block; width: 100%; overflow: visible; }
+.mc-wrap svg text { font-size: 11px; fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); }
+.mc-wrap svg text.mc-val { fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+.mc-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: 6px; padding: 6px 8px; font-size: 12px; line-height: 1.4; min-width: 120px; z-index: 3; font-variant-numeric: tabular-nums; }
+.mc-tip strong { display: block; margin-bottom: 2px; }
+.mc-tip .row { display: flex; justify-content: space-between; gap: 12px; }
+.mc-tip .row span:first-child { color: var(--cds-text-secondary); }
+.mc-empty { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: var(--cds-pad-lg) 0; margin: 0; }
+.mc-tablewrap { overflow-x: auto; }
+.mc-table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.mc-table th, .mc-table td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); text-align: right; white-space: nowrap; }
+.mc-table th:first-child, .mc-table td:first-child { text-align: left; white-space: normal; }
+.mc-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.mc-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.mc-foot summary { cursor: pointer; color: var(--color-fg); }
+.mc-foot ul { padding-left: 18px; }
+@media print { .mc-nav { display: none; } }
+</style>
+
+<div class="mc">
+  <header class="mc-head" id="encabezado">
+    <p class="mc-eyebrow">Panorama macroeconómico · Colombia frente a Suramérica</p>
+    <h1 class="mc-title">Panorama Macro Colombia</h1>
+    <p class="mc-lede" data-draw="takeaway" id="resumen">—</p>
+    <nav class="mc-nav" aria-label="Secciones">
+      <a href="#region">PIB vs. región</a>
+      <a href="#monetaria">Política monetaria</a>
+      <a href="#ipc">IPC</a>
+      <a href="#ied">Inversión extranjera</a>
+      <a href="#cambio">Tasa de cambio</a>
+      <a href="#sectores">Sectores</a>
+      <a href="#oferta-demanda">Oferta y demanda</a>
+      <a href="#confianza">Confianza</a>
+    </nav>
+  </header>
+
+  <section class="mc-kpis" id="kpis" aria-label="Indicadores clave">
+    <div class="mc-kpi" id="kpi-pib">
+      <p class="mc-kpi-label">Crecimiento del PIB real, anual</p>
+      <p class="mc-kpi-value"><span data-draw="kpi" data-source="kpi" data-field="gdp_growth" data-row="0" data-fmt="pct">—</span></p>
+      <p class="mc-kpi-foot"><span data-draw="kpi" data-source="kpi" data-field="gdp_period" data-row="0" data-fmt="quarter">—</span> · <span data-draw="kpi" data-source="kpi" data-field="gdp_change_pp" data-row="0" data-fmt="pp" data-good="up">—</span> vs. trim. anterior</p>
+    </div>
+    <div class="mc-kpi" id="kpi-ipc">
+      <p class="mc-kpi-label">Inflación anual (IPC)</p>
+      <p class="mc-kpi-value"><span data-draw="kpi" data-source="kpi" data-field="cpi" data-row="0" data-fmt="pct">—</span></p>
+      <p class="mc-kpi-foot"><span data-draw="kpi" data-source="kpi" data-field="cpi_period" data-row="0" data-fmt="month">—</span> · <span data-draw="kpi" data-source="kpi" data-field="cpi_change_pp" data-row="0" data-fmt="pp" data-good="down">—</span> en 12 meses</p>
+    </div>
+    <div class="mc-kpi" id="kpi-tasa">
+      <p class="mc-kpi-label">Tasa de política BanRep</p>
+      <p class="mc-kpi-value"><span data-draw="kpi" data-source="kpi" data-field="policy" data-row="0" data-fmt="pct2">—</span></p>
+      <p class="mc-kpi-foot"><span data-draw="kpi" data-source="kpi" data-field="policy_period" data-row="0" data-fmt="month">—</span> · <span data-draw="kpi" data-source="kpi" data-field="policy_change_pp" data-row="0" data-fmt="pp" data-good="neutral">—</span> en 12 meses</p>
+    </div>
+    <div class="mc-kpi" id="kpi-real">
+      <p class="mc-kpi-label">Tasa real ex-post</p>
+      <p class="mc-kpi-value"><span data-draw="kpi" data-source="kpi" data-field="real_rate" data-row="0" data-fmt="pct">—</span></p>
+      <p class="mc-kpi-foot">Tasa BanRep menos inflación anual</p>
+    </div>
+    <div class="mc-kpi" id="kpi-trm">
+      <p class="mc-kpi-label">TRM (COP por USD)</p>
+      <p class="mc-kpi-value"><span data-draw="kpi" data-source="kpi" data-field="trm" data-row="0" data-fmt="int">—</span></p>
+      <p class="mc-kpi-foot">Cierre <span data-draw="kpi" data-source="kpi" data-field="trm_period" data-row="0" data-fmt="month">—</span> · <span data-draw="kpi" data-source="kpi" data-field="trm_change_pct" data-row="0" data-fmt="pctchg" data-good="neutral">—</span> a/a</p>
+    </div>
+    <div class="mc-kpi" id="kpi-ied">
+      <p class="mc-kpi-label">Inversión extranjera directa</p>
+      <p class="mc-kpi-value">US$<span data-draw="kpi" data-source="kpi" data-field="fdi_bn" data-row="0" data-fmt="dec1">—</span> mm</p>
+      <p class="mc-kpi-foot">Año <span data-draw="kpi" data-source="kpi" data-field="fdi_year" data-row="0" data-fmt="raw">—</span> · <span data-draw="kpi" data-source="kpi" data-field="fdi_change_pct" data-row="0" data-fmt="pctchg" data-good="up">—</span> vs. año anterior</p>
+    </div>
+    <div class="mc-kpi" id="kpi-cci">
+      <p class="mc-kpi-label">Confianza del consumidor (OCDE)</p>
+      <p class="mc-kpi-value"><span data-draw="kpi" data-source="kpi" data-field="cci" data-row="0" data-fmt="dec1">—</span></p>
+      <p class="mc-kpi-foot"><span data-draw="kpi" data-source="kpi" data-field="cci_period" data-row="0" data-fmt="month">—</span> · <span data-draw="kpi" data-source="kpi" data-field="cci_change" data-row="0" data-fmt="signed1" data-good="up">—</span> en 12 meses</p>
+    </div>
+  </section>
+
+  <section class="mc-section" id="region">
+    <h2>Colombia frente a Suramérica: PIB</h2>
+    <p>Colombia es la <b data-draw="kpi" data-source="kpi" data-field="gdp_rank" data-row="0" data-fmt="ord">—</b> economía de Suramérica, con el <b data-draw="kpi" data-source="kpi" data-field="gdp_share" data-row="0" data-fmt="pct">—</b> del PIB regional en <span data-draw="kpi" data-source="kpi" data-field="gdp_year" data-row="0" data-fmt="raw">—</span> (US$<span data-draw="kpi" data-source="kpi" data-field="gdp_usd_bn" data-row="0" data-fmt="int">—</span> mil millones).</p>
+    <div class="mc-grid">
+      <div class="mc-card" id="card-pib-tamano">
+        <h3>PIB por país, último año (US$ miles de millones)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="gdpSize" data-source="gdp_region"></div>
+      </div>
+      <div class="mc-card" id="card-pib-crecimiento">
+        <h3>Crecimiento real del PIB (%)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="gdpGrowth" data-source="gdp_region"></div>
+        <p class="mc-note">Promedio simple de los países suramericanos con dato. Fuente: Banco Mundial (WDI).</p>
+      </div>
+      <div class="mc-card" id="card-pib-pc">
+        <h3>PIB per cápita en paridad de poder adquisitivo (US$ internacionales)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="gdpPc" data-source="gdp_region"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-section" id="monetaria">
+    <h2>Política monetaria frente a la inflación</h2>
+    <p>La banda sombreada es el rango meta del Banco de la República: 3% ± 1 punto. Una tasa real positiva indica una política contractiva.</p>
+    <div class="mc-grid">
+      <div class="mc-card" id="card-banrep">
+        <h3>Tasa BanRep vs. inflación anual, Colombia (%)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="monCol" data-source="monetary"></div>
+        <p class="mc-note">Tasa de intervención a fin de mes. Fuente: BIS.</p>
+      </div>
+      <div class="mc-card" id="card-tasa-real">
+        <h3>Tasa real ex-post por país, último mes (%)</h3>
+        <div class="mc-chart dash-skeleton" data-draw="monReal" data-source="monetary"></div>
+        <p class="mc-note">Países con tasa de política publicada por el BIS.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-section" id="ipc">
+    <h2>IPC de Colombia</h2>
+    <div class="mc-grid">
+      <div class="mc-card" id="card-ipc-anual">
+        <h3>Inflación anual: Colombia y pares (%)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="cpiLine" data-source="monetary"></div>
+        <p class="mc-note">Argentina queda fuera de la escala por su inflación de dos y tres dígitos.</p>
+      </div>
+      <div class="mc-card" id="card-ipc-mensual">
+        <h3>Variación mensual del IPC, Colombia, últimos 24 meses (%)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="cpiMom" data-source="monetary"></div>
+        <p class="mc-note">Calculada sobre el índice de precios sin desestacionalizar.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-section" id="ied">
+    <h2>Inversión extranjera directa</h2>
+    <div class="mc-grid">
+      <div class="mc-card" id="card-ied-col">
+        <h3>IED neta recibida por Colombia (US$ miles de millones)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="fdiCol" data-source="fdi"></div>
+      </div>
+      <div class="mc-card" id="card-ied-pib">
+        <h3>IED como % del PIB, último año</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="fdiGdp" data-source="fdi"></div>
+        <p class="mc-note">Guyana y Surinam reciben flujos muy altos frente al tamaño de su economía por la inversión petrolera.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-section" id="cambio">
+    <h2>Tasa de cambio por país</h2>
+    <div class="mc-grid">
+      <div class="mc-card" id="card-fx-indice">
+        <h3>Moneda local por dólar, índice ene-2020 = 100</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="fxIdx" data-source="fx"></div>
+        <p class="mc-note">Por encima de 100 la moneda se ha depreciado frente al dólar. Argentina y Venezuela quedan fuera de la escala.</p>
+      </div>
+      <div class="mc-card" id="card-fx-anual">
+        <h3>Variación anual de la tasa de cambio, último mes (%)</h3>
+        <div class="mc-chart dash-skeleton" data-draw="fxYoy" data-source="fx"></div>
+        <p class="mc-note">Negativo = apreciación de la moneda local.</p>
+      </div>
+      <div class="mc-card" id="card-trm">
+        <h3>TRM mensual: promedio y rango mín.–máx. (COP por USD)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="trmLine" data-source="trm"></div>
+        <p class="mc-note">Fuente: Superintendencia Financiera vía datos.gov.co. El último mes va hasta la fecha de corte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-section" id="sectores">
+    <h2>Comportamiento sectorial y PIB por sectores</h2>
+    <p>Valor agregado por rama de actividad, a precios constantes (volumen encadenado) para el crecimiento y a precios corrientes para la participación. Fuente: DANE, vía OCDE.</p>
+    <div class="mc-grid">
+      <div class="mc-card" id="card-sector-contrib">
+        <h3>Contribución al crecimiento anual del PIB, <span data-draw="secPeriod" data-source="sector">—</span> (pp)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="secContrib" data-source="sector"></div>
+      </div>
+      <div class="mc-card" id="card-sector-tabla">
+        <h3>PIB por sectores, último trimestre</h3>
+        <div class="mc-tablewrap">
+          <table class="mc-table" data-source="sector" data-row-key="sector_code,period">
+            <thead><tr><th data-field="sector_name">Rama</th><th data-field="share_gdp_nom">% del PIB</th><th data-field="growth_yoy">Crec. real a/a</th><th data-field="contrib_pp">Contribución (pp)</th></tr></thead>
+            <tbody data-draw="secTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="mc-card" id="card-sector-mapa">
+      <h3>Crecimiento real anual por rama, últimos 12 trimestres (%)</h3>
+      <div class="mc-chart dash-skeleton tall" data-draw="secHeat" data-source="sector"></div>
+    </div>
+  </section>
+
+  <section class="mc-section" id="oferta-demanda">
+    <h2>Componentes de oferta y demanda</h2>
+    <p>Oferta total = PIB + importaciones; demanda total = consumo + inversión + exportaciones. Las importaciones restan al crecimiento del PIB. La diferencia entre la suma de barras y la línea es la variación de inventarios y la discrepancia estadística.</p>
+    <div class="mc-grid">
+      <div class="mc-card" id="card-demanda-contrib">
+        <h3>Contribución al crecimiento anual del PIB por componente (pp)</h3>
+        <div class="mc-chart dash-skeleton tall" data-draw="demContrib" data-source="demand"></div>
+      </div>
+      <div class="mc-card" id="card-demanda-tabla">
+        <h3>Componentes, <span data-draw="demPeriod" data-source="demand">—</span></h3>
+        <div class="mc-tablewrap">
+          <table class="mc-table" data-source="demand" data-row-key="component,period">
+            <thead><tr><th data-field="component_name">Componente</th><th data-field="share_gdp_nom">% del PIB</th><th data-field="growth_yoy">Crec. real a/a</th><th data-field="contrib_pp">Contribución (pp)</th></tr></thead>
+            <tbody data-draw="demTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-section" id="confianza">
+    <h2>Índice de confianza del consumidor</h2>
+    <p>Índice armonizado de la OCDE: 100 es el promedio de largo plazo de cada país. Para Colombia lo construye la OCDE a partir de la encuesta de Fedesarrollo.</p>
+    <div class="mc-card" id="card-confianza">
+      <div class="mc-chart dash-skeleton tall" data-draw="confLine" data-source="confidence"></div>
+    </div>
+  </section>
+
+  <details class="mc-foot" id="metodologia">
+    <summary>Metodología y fuentes</summary>
+    <ul>
+      <li>Datos extraídos por un pipeline ETL en Python (capas bronce, plata y oro) a un data warehouse en SQLite con esquema estrella.</li>
+      <li>Banco Mundial (WDI): PIB, PIB per cápita, IED, estructura sectorial y de gasto, anual.</li>
+      <li>BIS: tasas de política monetaria, IPC y tasas de cambio, mensual.</li>
+      <li>OCDE: cuentas nacionales trimestrales de Colombia (fuente original DANE) e índices de confianza.</li>
+      <li>datos.gov.co: TRM diaria certificada por la Superintendencia Financiera.</li>
+      <li>Contribución al crecimiento = variación anual del componente en volumen ÷ PIB real del mismo trimestre del año anterior.</li>
+      <li>Las proyecciones del FMI no se incluyen: su API no permite descargas automatizadas.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+/* ===================== Helpers de gráficos (compartidos) ===================== */
+(function () {
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['$', ''] });
+  const MC = {};
+  MC.n = (v) => (v === null || v === undefined || v === '' ? null : +v);
+  MC.f0 = loc.format(',.0f'); MC.f1 = loc.format(',.1f'); MC.f2 = loc.format(',.2f');
+  MC.signed1 = (v) => (v == null || isNaN(v) ? '—' : (v > 0 ? '+' : '') + MC.f1(v));
+  MC.date = d3.utcParse('%Y-%m-%d');
+  MC.month = (d) => MES[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  MC.quarter = (d) => 'T' + (Math.floor(d.getUTCMonth() / 3) + 1) + '-' + d.getUTCFullYear();
+  MC.color = (i) => dash.colors[i % dash.colors.length];
+  MC.muted = 'var(--cds-chart-muted)';
+  MC.status = (ids) => {
+    const st = ids.map((id) => dash.data(id).status);
+    if (st.includes('error') || st.includes('missing')) return 'error';
+    if (st.includes('loading')) return 'loading';
+    if (st.every((s) => s === 'ok')) return 'ok';
+    return 'other';
+  };
+  MC.notReady = (el, ids) => {
+    const st = MC.status(ids);
+    if (st === 'ok') return false;
+    if (st === 'loading') { el.classList.add('dash-skeleton'); el.replaceChildren(); return true; }
+    el.classList.remove('dash-skeleton');
+    const p = document.createElement('p'); p.className = 'mc-empty';
+    p.textContent = st === 'error' ? 'No se pudo cargar este gráfico.' : '—';
+    el.replaceChildren(p);
+    return true;
+  };
+  const ctx = document.createElement('canvas').getContext('2d');
+  MC.tw = (s) => { ctx.font = '11px sans-serif'; return ctx.measureText(String(s)).width + 2; };
+
+  function frame(el, legendItems, label) {
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    if (legendItems && legendItems.length) {
+      const leg = document.createElement('div'); leg.className = 'mc-legend';
+      legendItems.forEach((s) => {
+        const k = document.createElement('span'); k.className = 'mc-key';
+        const sw = document.createElement('i'); sw.style.background = s.color;
+        if (s.box) sw.className = 'box';
+        if (s.dash) sw.style.background = 'repeating-linear-gradient(90deg,' + s.color + ' 0 4px, transparent 4px 7px)';
+        k.append(sw, document.createTextNode(s.name)); leg.append(k);
+      });
+      el.append(leg);
+    }
+    const wrap = document.createElement('div'); wrap.className = 'mc-wrap';
+    el.append(wrap);
+    const svg = d3.select(wrap).append('svg').attr('role', 'img').attr('aria-label', label || 'Gráfico');
+    const tip = document.createElement('div'); tip.className = 'mc-tip'; tip.hidden = true; wrap.append(tip);
+    return { wrap, svg, tip };
+  }
+  function showTip(f, title, rows, px, py) {
+    const t = f.tip; t.replaceChildren();
+    const h = document.createElement('strong'); h.textContent = title; t.append(h);
+    rows.forEach(([k, v, c]) => {
+      const r = document.createElement('div'); r.className = 'row';
+      const a = document.createElement('span'); a.textContent = k;
+      if (c) { a.style.borderLeft = '3px solid'; a.style.borderColor = c; a.style.paddingLeft = '4px'; }
+      const b = document.createElement('span'); b.textContent = v; r.append(a, b); t.append(r);
+    });
+    t.hidden = false;
+    const W = f.wrap.clientWidth, tw = t.offsetWidth, th = t.offsetHeight;
+    let x = px + 12; if (x + tw > W) x = Math.max(0, px - tw - 12);
+    t.style.left = x + 'px'; t.style.top = Math.max(0, py - th / 2) + 'px';
+  }
+
+  /* Líneas en el tiempo. o.series: [{name,color,values:[{x:Date,y}],dash,width}] */
+  MC.line = (el, o) => {
+    const legend = o.series.map((s) => ({ name: s.name, color: s.color, dash: s.dash }));
+    if (o.band && o.band.label) legend.push({ name: o.band.label, color: 'var(--color-ok)', box: true });
+    const f = frame(el, legend, o.label);
+    const W = Math.max(260, el.clientWidth), H = o.height || 280;
+    const pts = o.series.flatMap((s) => s.values).filter((v) => v.y != null);
+    if (!pts.length) { el.replaceChildren(); return; }
+    let lo = d3.min(pts, (d) => (d.lo != null ? d.lo : d.y)), hi = d3.max(pts, (d) => (d.hi != null ? d.hi : d.y));
+    if (o.band) { lo = Math.min(lo, o.band.lo); hi = Math.max(hi, o.band.hi); }
+    if (o.ref != null) { lo = Math.min(lo, o.ref); hi = Math.max(hi, o.ref); }
+    if (o.zero) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
+    const y = d3.scaleLinear().domain([lo, hi]).nice();
+    const yf = o.yFmt || MC.f1;
+    const ticks = y.ticks(5);
+    const ml = d3.max(ticks, (t) => MC.tw(yf(t))) + 8, mr = 14, mt = 8, mb = 22;
+    const iw = W - ml - mr, ih = H - mt - mb;
+    y.range([ih, 0]);
+    const x = d3.scaleUtc().domain(d3.extent(pts, (d) => d.x)).range([0, iw]);
+    const svg = f.svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const g = svg.append('g').attr('transform', `translate(${ml},${mt})`);
+    g.append('g').selectAll('line').data(ticks).join('line').attr('x1', 0).attr('x2', iw)
+      .attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
+    g.append('g').selectAll('text').data(ticks).join('text').attr('x', -6).attr('y', (t) => y(t))
+      .attr('dy', '0.32em').attr('text-anchor', 'end').text(yf);
+    const nx = Math.max(2, Math.min(8, Math.floor(iw / 70)));
+    const xt = x.ticks(nx);
+    g.append('g').selectAll('text').data(xt).join('text').attr('x', x).attr('y', ih + 16)
+      .attr('text-anchor', (d, i) => (i === 0 && x(d) < 20 ? 'start' : 'middle')).text(o.xFmt || d3.utcFormat('%Y'));
+    g.append('line').attr('x1', 0).attr('x2', iw).attr('y1', ih).attr('y2', ih).attr('stroke', 'var(--cds-chart-axis)');
+    if (o.band) g.append('rect').attr('x', 0).attr('width', iw).attr('y', y(o.band.hi))
+      .attr('height', y(o.band.lo) - y(o.band.hi)).attr('fill', 'var(--color-ok)').attr('fill-opacity', 0.12);
+    if (o.ref != null) g.append('line').attr('x1', 0).attr('x2', iw).attr('y1', y(o.ref)).attr('y2', y(o.ref))
+      .attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 3');
+    o.series.forEach((s) => {
+      const v = s.values.filter((d) => d.y != null);
+      if (s.range) g.append('path').datum(v.filter((d) => d.lo != null))
+        .attr('d', d3.area().x((d) => x(d.x)).y0((d) => y(d.lo)).y1((d) => y(d.hi)))
+        .attr('fill', s.color).attr('fill-opacity', 0.15);
+      g.append('path').datum(v).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.width || 2)
+        .attr('stroke-dasharray', s.dash ? '5 3' : null).attr('stroke-linejoin', 'round')
+        .attr('d', d3.line().x((d) => x(d.x)).y((d) => y(d.y)));
+      const last = v[v.length - 1];
+      if (last) g.append('circle').attr('cx', x(last.x)).attr('cy', y(last.y)).attr('r', 3).attr('fill', s.color);
+    });
+    const xs = Array.from(new Set(pts.map((d) => +d.x))).sort((a, b) => a - b);
+    const maps = o.series.map((s) => new Map(s.values.map((d) => [+d.x, d.y])));
+    const cur = g.append('line').attr('y1', 0).attr('y2', ih).attr('stroke', 'var(--cds-chart-axis)').attr('opacity', 0);
+    g.append('rect').attr('width', iw).attr('height', ih).attr('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [mx] = d3.pointer(ev);
+        const t = +x.invert(mx); const i = d3.bisectCenter(xs, t); const xv = xs[i];
+        cur.attr('x1', x(xv)).attr('x2', x(xv)).attr('opacity', 1);
+        const rows = o.series.map((s, k) => [s.name, maps[k].get(xv) == null ? '—' : yf(maps[k].get(xv)) + (o.unit || ''), s.color]);
+        showTip(f, (o.tipFmt || MC.month)(new Date(xv)), rows, ml + x(xv), mt + ih / 3);
+      })
+      .on('pointerleave', () => { cur.attr('opacity', 0); f.tip.hidden = true; });
+  };
+
+  /* Barras horizontales. o.items: [{label,value,color}] */
+  MC.barH = (el, o) => {
+    const f = frame(el, null, o.label);
+    const items = o.items.filter((d) => d.value != null);
+    const W = Math.max(260, el.clientWidth), rh = 24, mt = 4, H = items.length * rh + mt + 6;
+    const vf = o.fmt || MC.f1;
+    const ml = d3.max(items, (d) => MC.tw(d.label)) + 8;
+    const mr = d3.max(items, (d) => MC.tw(vf(d.value))) + 10;
+    const neg = d3.min(items, (d) => d.value) < 0;
+    const lpad = neg ? d3.max(items.filter((d) => d.value < 0), (d) => MC.tw(vf(d.value))) + 6 : 0;
+    const iw = W - ml - mr - lpad;
+    const x = d3.scaleLinear().domain([Math.min(0, d3.min(items, (d) => d.value)), Math.max(0, d3.max(items, (d) => d.value))]).range([0, iw]);
+    const svg = f.svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const g = svg.append('g').attr('transform', `translate(${ml + lpad},${mt})`);
+    const row = g.selectAll('g').data(items).join('g').attr('transform', (d, i) => `translate(0,${i * rh})`);
+    row.append('text').attr('x', -lpad - 8).attr('y', rh / 2).attr('dy', '0.32em').attr('text-anchor', 'end')
+      .text((d) => d.label).style('font-weight', (d) => (d.strong ? 600 : null));
+    row.append('rect').attr('x', (d) => x(Math.min(0, d.value))).attr('y', 4).attr('height', rh - 8)
+      .attr('width', (d) => Math.max(1, Math.abs(x(d.value) - x(0)))).attr('rx', 2).style('fill', (d) => d.color);
+    row.append('text').attr('class', 'mc-val').attr('y', rh / 2).attr('dy', '0.32em')
+      .attr('x', (d) => (d.value < 0 ? x(d.value) - 4 : x(d.value) + 4))
+      .attr('text-anchor', (d) => (d.value < 0 ? 'end' : 'start')).text((d) => vf(d.value) + (o.unit || ''));
+    if (neg) g.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', items.length * rh).attr('stroke', 'var(--cds-chart-axis)');
+    row.append('rect').attr('x', -ml - lpad).attr('width', W).attr('height', rh).attr('fill', 'transparent')
+      .on('pointermove', (ev, d) => { const [, my] = d3.pointer(ev, f.wrap); showTip(f, d.label, [[o.tipLabel || 'Valor', vf(d.value) + (o.unit || ''), d.color]].concat(d.extra || []), ml + lpad + x(Math.max(0, d.value)), my); })
+      .on('pointerleave', () => { f.tip.hidden = true; });
+  };
+
+  /* Columnas (apiladas si hay varias claves) con línea opcional. */
+  MC.cols = (el, o) => {
+    const legend = o.keys.map((k) => ({ name: k.name, color: k.color, box: false }));
+    if (o.line) legend.push({ name: o.line.name, color: o.line.color });
+    const f = frame(el, o.keys.length > 1 || o.line ? legend : null, o.label);
+    const W = Math.max(260, el.clientWidth), H = o.height || 280;
+    const yf = o.yFmt || MC.f1;
+    const stacks = o.rows.map((r) => {
+      let p = 0, n = 0;
+      const segs = o.keys.map((k) => { const v = r[k.key] || 0; const s = v >= 0 ? [p, p += v] : [n, n += v]; return { k, v, y0: Math.min(...s), y1: Math.max(...s) }; });
+      return { r, segs, lo: n, hi: p };
+    });
+    let lo = d3.min(stacks, (s) => s.lo), hi = d3.max(stacks, (s) => s.hi);
+    if (o.line) { lo = Math.min(lo, d3.min(o.rows, (r) => r.__line)); hi = Math.max(hi, d3.max(o.rows, (r) => r.__line)); }
+    const y = d3.scaleLinear().domain([Math.min(0, lo), Math.max(0, hi)]).nice();
+    const ticks = y.ticks(5);
+    const ml = d3.max(ticks, (t) => MC.tw(yf(t))) + 8, mr = 8, mt = 8, mb = 22;
+    const iw = W - ml - mr, ih = H - mt - mb;
+    y.range([ih, 0]);
+    const x = d3.scaleBand().domain(o.rows.map((r) => r.cat)).range([0, iw]).padding(0.25);
+    const svg = f.svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const g = svg.append('g').attr('transform', `translate(${ml},${mt})`);
+    g.append('g').selectAll('line').data(ticks).join('line').attr('x1', 0).attr('x2', iw).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
+    g.append('g').selectAll('text').data(ticks).join('text').attr('x', -6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(yf);
+    const every = Math.max(1, Math.ceil(o.rows.length / Math.max(1, Math.floor(iw / 56))));
+    g.append('g').selectAll('text').data(o.rows.filter((r, i) => (o.rows.length - 1 - i) % every === 0)).join('text')
+      .attr('x', (r) => x(r.cat) + x.bandwidth() / 2).attr('y', ih + 16).attr('text-anchor', 'middle').text((r) => r.cat);
+    const col = g.selectAll('g.c').data(stacks).join('g').attr('class', 'c');
+    col.selectAll('rect').data((s) => s.segs).join('rect').attr('x', function () { return x(d3.select(this.parentNode).datum().r.cat); })
+      .attr('width', x.bandwidth()).attr('y', (s) => y(s.y1)).attr('height', (s) => Math.max(0, y(s.y0) - y(s.y1)))
+      .style('fill', (s) => (s.k.colorFn ? s.k.colorFn(s.v) : s.k.color));
+    g.append('line').attr('x1', 0).attr('x2', iw).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-axis)');
+    if (o.line) {
+      g.append('path').datum(o.rows).attr('fill', 'none').attr('stroke', o.line.color).attr('stroke-width', 2.5)
+        .attr('d', d3.line().x((r) => x(r.cat) + x.bandwidth() / 2).y((r) => y(r.__line)));
+      g.selectAll('circle').data(o.rows).join('circle').attr('cx', (r) => x(r.cat) + x.bandwidth() / 2).attr('cy', (r) => y(r.__line)).attr('r', 2.5).style('fill', o.line.color);
+    }
+    g.selectAll('rect.hit').data(o.rows).join('rect').attr('class', 'hit').attr('x', (r) => x(r.cat) - (x.step() - x.bandwidth()) / 2)
+      .attr('width', x.step()).attr('height', ih).attr('fill', 'transparent')
+      .on('pointermove', (ev, r) => {
+        const rows = o.keys.map((k) => [k.name, r[k.key] == null ? '—' : yf(r[k.key]) + (o.unit || ''), k.color]);
+        if (o.line) rows.push([o.line.name, yf(r.__line) + (o.unit || ''), o.line.color]);
+        showTip(f, r.cat, rows, ml + x(r.cat) + x.bandwidth(), mt + ih / 3);
+      })
+      .on('pointerleave', () => { f.tip.hidden = true; });
+  };
+
+  /* Mapa de calor: filas x columnas, valor con signo. */
+  MC.heat = (el, o) => {
+    const f = frame(el, null, o.label);
+    const W = Math.max(300, el.clientWidth);
+    const ml = d3.max(o.rows, (r) => MC.tw(r.label)) + 8, mt = 20, rh = 24;
+    const iw = W - ml - 4, cw = iw / o.cols.length, H = mt + o.rows.length * rh + 4;
+    const maxAbs = d3.max(o.rows.flatMap((r) => o.cols.map((c) => Math.abs(o.value(r, c) || 0)))) || 1;
+    const svg = f.svg.attr('viewBox', `0 0 ${W} ${H}`).attr('height', H);
+    const g = svg.append('g').attr('transform', `translate(${ml},${mt})`);
+    const every = cw < 40 ? Math.ceil(40 / cw) : 1;
+    g.selectAll('text.h').data(o.cols).join('text').attr('class', 'h').attr('x', (c, i) => i * cw + cw / 2).attr('y', -7)
+      .attr('text-anchor', 'middle').text((c, i) => ((o.cols.length - 1 - i) % every === 0 ? o.colLabel(c) : ''));
+    o.rows.forEach((r, j) => {
+      g.append('text').attr('x', -8).attr('y', j * rh + rh / 2).attr('dy', '0.32em').attr('text-anchor', 'end').text(r.label);
+      o.cols.forEach((c, i) => {
+        const v = o.value(r, c);
+        g.append('rect').attr('x', i * cw + 1).attr('y', j * rh + 1).attr('width', cw - 2).attr('height', rh - 2).attr('rx', 2)
+          .style('fill', v == null ? 'var(--cds-chart-grid)' : v >= 0 ? 'var(--color-ok)' : 'var(--color-bad)')
+          .attr('fill-opacity', v == null ? 0.4 : 0.12 + 0.75 * Math.min(1, Math.abs(v) / maxAbs))
+          .on('pointermove', (ev) => { const [mx, my] = d3.pointer(ev, f.wrap); showTip(f, r.label, [[o.colLabel(c), v == null ? '—' : MC.f1(v) + '%']], mx, my); })
+          .on('pointerleave', () => { f.tip.hidden = true; });
+        if (v != null && cw >= 34) g.append('text').attr('class', 'mc-val').attr('x', i * cw + cw / 2).attr('y', j * rh + rh / 2)
+          .attr('dy', '0.32em').attr('text-anchor', 'middle').style('pointer-events', 'none').text(MC.f1(v));
+      });
+    });
+  };
+  window.MC = MC;
+})();
+</script>
+
+<script>
+/* ===================== Cálculo de KPIs ===================== */
+dash.calc('kpi', {
+  inputs: ['monetary', 'demand', 'trm', 'fdi', 'confidence', 'gdp_region'],
+  title: 'Indicadores clave de Colombia',
+  description: 'Último dato de cada indicador para Colombia y su cambio frente al período comparable anterior.',
+  fn: (monetary, demand, trm, fdi, confidence, gdp_region) => {
+    const n = (v) => (v === null || v === undefined || v === '' ? null : +v);
+    if (!monetary.length || !demand.length || !trm.length || !fdi.length || !confidence.length || !gdp_region.length) return [];
+    const byP = (a, b) => (a.period < b.period ? -1 : a.period > b.period ? 1 : 0);
+    const last = (rows, f) => rows.filter((r) => n(r[f]) != null).sort(byP).pop();
+    const shift = (p, months) => { const d = new Date(p + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() + months); return d.toISOString().slice(0, 10); };
+    const at = (rows, p, f) => { const r = rows.find((x) => x.period === p); return r ? n(r[f]) : null; };
+    const diff = (a, b) => (a == null || b == null ? null : a - b);
+    const pct = (a, b) => (a == null || b == null || b === 0 ? null : 100 * (a / b - 1));
+    const col = monetary.filter((r) => r.country_iso3 === 'COL');
+    const cpi = last(col, 'cpi_yoy'), pol = last(col, 'policy_rate'), real = last(col, 'real_rate_expost');
+    const gdpRows = demand.filter((r) => r.component === 'B1GQ'); const gdp = last(gdpRows, 'growth_yoy');
+    const t = last(trm, 'trm_close');
+    const fc = fdi.filter((r) => r.country_iso3 === 'COL' && n(r.fdi_usd_bn) != null).sort((a, b) => a.year - b.year);
+    const f1 = fc[fc.length - 1], f0 = fc[fc.length - 2];
+    const cc = confidence.filter((r) => r.country_iso3 === 'COL'); const c = last(cc, 'cci');
+    const gr = gdp_region.filter((r) => r.country_iso3 === 'COL').sort((a, b) => a.year - b.year); const g1 = gr[gr.length - 1];
+    return [{
+      gdp_growth: n(gdp.growth_yoy), gdp_period: gdp.period,
+      gdp_change_pp: diff(n(gdp.growth_yoy), at(gdpRows, shift(gdp.period, -3), 'growth_yoy')),
+      cpi: n(cpi.cpi_yoy), cpi_period: cpi.period,
+      cpi_change_pp: diff(n(cpi.cpi_yoy), at(col, shift(cpi.period, -12), 'cpi_yoy')),
+      cpi_gap_pp: n(cpi.cpi_yoy) - 3,
+      policy: n(pol.policy_rate), policy_period: pol.period,
+      policy_change_pp: diff(n(pol.policy_rate), at(col, shift(pol.period, -12), 'policy_rate')),
+      real_rate: n(real.real_rate_expost), real_period: real.period,
+      trm: n(t.trm_close), trm_period: t.period,
+      trm_change_pct: pct(n(t.trm_close), at(trm, shift(t.period, -12), 'trm_close')),
+      fdi_bn: n(f1.fdi_usd_bn), fdi_year: +f1.year, fdi_change_pct: f0 ? pct(n(f1.fdi_usd_bn), n(f0.fdi_usd_bn)) : null,
+      cci: n(c.cci), cci_period: c.period, cci_change: diff(n(c.cci), at(cc, shift(c.period, -12), 'cci')),
+      gdp_rank: n(g1.rank_gdp), gdp_share: n(g1.share_sa_gdp), gdp_year: +g1.year, gdp_usd_bn: n(g1.gdp_usd_bn),
+    }];
+  },
+});
+</script>
+
+<script>
+/* ===================== KPIs y resumen ===================== */
+(function () {
+  const fmtVal = (v, kind) => {
+    if (v == null || v === '') return '—';
+    switch (kind) {
+      case 'pct': return MC.f1(v) + '%';
+      case 'pct2': return MC.f2(v) + '%';
+      case 'pp': return MC.signed1(v) + ' pp';
+      case 'pctchg': return MC.signed1(v) + '%';
+      case 'signed1': return MC.signed1(v);
+      case 'dec1': return MC.f1(v);
+      case 'int': return MC.f0(v);
+      case 'ord': return MC.f0(v) + '.ª';
+      case 'month': return MC.month(MC.date(v));
+      case 'quarter': return MC.quarter(MC.date(v));
+      default: return String(v);
+    }
+  };
+  dash.draw('kpi', (el) => {
+    const k = dash.data('kpi');
+    el.classList.remove('mc-good', 'mc-bad', 'mc-neutral');
+    if (k.status !== 'ok' || !k.data || !k.data.length) { el.textContent = '—'; return; }
+    const v = k.data[0][el.dataset.field];
+    el.textContent = fmtVal(v, el.dataset.fmt);
+    const good = el.dataset.good;
+    if (good && typeof v === 'number') {
+      el.classList.add(good === 'neutral' || v === 0 ? 'mc-neutral' : (good === 'up') === v > 0 ? 'mc-good' : 'mc-bad');
+    }
+  });
+
+  dash.draw('takeaway', (el) => {
+    const k = dash.data('kpi');
+    if (k.status !== 'ok' || !k.data || !k.data.length) { el.textContent = '—'; return; }
+    const r = k.data[0];
+    const span = (field, text) => { const b = document.createElement('b'); b.dataset.source = 'kpi'; b.dataset.field = field; b.dataset.row = '0'; b.textContent = text; return b; };
+    const parts = [
+      'La economía colombiana creció ', span('gdp_growth', MC.f1(r.gdp_growth) + '%'), ' anual en el ' + MC.quarter(MC.date(r.gdp_period)) + '. La inflación está en ',
+      span('cpi', MC.f1(r.cpi) + '%'), ', ', span('cpi_gap_pp', MC.f1(Math.abs(r.cpi_gap_pp)) + ' pp'),
+      r.cpi_gap_pp >= 0 ? ' por encima de la meta de 3%, ' : ' por debajo de la meta de 3%, ',
+      'y el Banco de la República tiene su tasa en ', span('policy', MC.f2(r.policy) + '%'), ', una tasa real de ',
+      span('real_rate', MC.f1(r.real_rate) + '%'), '. El peso cotiza a ', span('trm', MC.f0(r.trm)), ' por dólar, ',
+      span('trm_change_pct', MC.f1(Math.abs(r.trm_change_pct)) + '%'), r.trm_change_pct < 0 ? ' más fuerte que hace un año.' : ' más débil que hace un año.',
+    ];
+    el.replaceChildren(...parts.map((p) => (typeof p === 'string' ? document.createTextNode(p) : p)));
+  });
+})();
+</script>
+
+<script>
+/* ===================== Región: PIB, IED, tasa de cambio ===================== */
+(function () {
+  const n = MC.n;
+  const PEERS = { COL: 0, BRA: 1, CHL: 2, PER: 3, MEX: 4, URY: 5, ARG: 6 };
+  const peerColor = (iso) => (iso in PEERS ? MC.color(PEERS[iso]) : MC.muted);
+  const latestYear = (rows, f) => d3.max(rows.filter((r) => n(r[f]) != null), (r) => +r.year);
+
+  dash.draw('gdpSize', (el) => {
+    if (MC.notReady(el, ['gdp_region'])) return;
+    const rows = dash.data('gdp_region').data; const yr = latestYear(rows, 'gdp_usd_bn');
+    const items = rows.filter((r) => +r.year === yr).map((r) => ({ label: r.country_name, value: n(r.gdp_usd_bn), strong: r.country_iso3 === 'COL',
+      color: r.country_iso3 === 'COL' ? MC.color(0) : MC.muted, extra: [['% de Suramérica', MC.f1(n(r.share_sa_gdp)) + '%']] }))
+      .sort((a, b) => b.value - a.value);
+    MC.barH(el, { items, fmt: MC.f0, label: 'PIB en dólares por país de Suramérica, ' + yr, tipLabel: 'PIB ' + yr + ' (US$ mm)' });
+  });
+
+  dash.draw('gdpGrowth', (el) => {
+    if (MC.notReady(el, ['gdp_region'])) return;
+    const rows = dash.data('gdp_region').data;
+    const ser = (iso) => rows.filter((r) => r.country_iso3 === iso).map((r) => ({ x: new Date(Date.UTC(+r.year, 0, 1)), y: n(r.gdp_growth) })).sort((a, b) => a.x - b.x);
+    const avg = rows.filter((r) => r.country_iso3 === 'COL').map((r) => ({ x: new Date(Date.UTC(+r.year, 0, 1)), y: n(r.sa_avg_growth) })).sort((a, b) => a.x - b.x);
+    MC.line(el, {
+      label: 'Crecimiento del PIB de Colombia frente al promedio suramericano y pares', zero: true, unit: '%', tipFmt: d3.utcFormat('%Y'),
+      series: [
+        { name: 'Colombia', color: MC.color(0), values: ser('COL'), width: 2.5 },
+        { name: 'Promedio Suramérica', color: 'var(--cds-chart-reference)', values: avg, dash: true },
+        { name: 'Brasil', color: MC.color(1), values: ser('BRA'), width: 1.3 },
+        { name: 'Chile', color: MC.color(2), values: ser('CHL'), width: 1.3 },
+        { name: 'Perú', color: MC.color(3), values: ser('PER'), width: 1.3 },
+      ],
+    });
+  });
+
+  dash.draw('gdpPc', (el) => {
+    if (MC.notReady(el, ['gdp_region'])) return;
+    const rows = dash.data('gdp_region').data; const yr = latestYear(rows, 'gdp_pc_ppp');
+    const items = rows.filter((r) => +r.year === yr && n(r.gdp_pc_ppp) != null)
+      .map((r) => ({ label: r.country_name, value: n(r.gdp_pc_ppp), strong: r.country_iso3 === 'COL', color: r.country_iso3 === 'COL' ? MC.color(0) : MC.muted }))
+      .sort((a, b) => b.value - a.value);
+    MC.barH(el, { items, fmt: MC.f0, label: 'PIB per cápita PPA por país, ' + yr, tipLabel: 'US$ PPA ' + yr });
+  });
+
+  dash.draw('fdiCol', (el) => {
+    if (MC.notReady(el, ['fdi'])) return;
+    const rows = dash.data('fdi').data.filter((r) => r.country_iso3 === 'COL').sort((a, b) => a.year - b.year)
+      .map((r) => ({ cat: String(r.year), v: n(r.fdi_usd_bn), pct: n(r.fdi_gdp) }));
+    MC.cols(el, { label: 'IED neta recibida por Colombia por año', rows, keys: [{ key: 'v', name: 'IED (US$ mm)', color: MC.color(0) }], yFmt: MC.f1 });
+  });
+
+  dash.draw('fdiGdp', (el) => {
+    if (MC.notReady(el, ['fdi'])) return;
+    const rows = dash.data('fdi').data; const yr = latestYear(rows, 'fdi_gdp');
+    const items = rows.filter((r) => +r.year === yr).map((r) => ({ label: r.country_name, value: n(r.fdi_gdp), strong: r.country_iso3 === 'COL',
+      color: r.country_iso3 === 'COL' ? MC.color(0) : MC.muted, extra: [['US$ mm', MC.f2(n(r.fdi_usd_bn))]] })).sort((a, b) => b.value - a.value);
+    MC.barH(el, { items, fmt: MC.f1, unit: '%', label: 'IED como porcentaje del PIB, ' + yr, tipLabel: '% del PIB ' + yr });
+  });
+
+  dash.draw('fxIdx', (el) => {
+    if (MC.notReady(el, ['fx'])) return;
+    const rows = dash.data('fx').data.filter((r) => r.period >= '2018-01-01');
+    const ser = (iso) => rows.filter((r) => r.country_iso3 === iso).map((r) => ({ x: MC.date(r.period), y: n(r.idx_2020) })).sort((a, b) => a.x - b.x);
+    const names = { COL: 'Colombia', BRA: 'Brasil', CHL: 'Chile', PER: 'Perú', MEX: 'México', URY: 'Uruguay' };
+    MC.line(el, { label: 'Índice de tasa de cambio frente al dólar por país', ref: 100,
+      series: Object.keys(names).map((iso) => ({ name: names[iso], color: peerColor(iso), values: ser(iso), width: iso === 'COL' ? 2.5 : 1.4 })) });
+  });
+
+  dash.draw('fxYoy', (el) => {
+    if (MC.notReady(el, ['fx'])) return;
+    const rows = dash.data('fx').data; const p = d3.max(rows, (r) => r.period);
+    const items = rows.filter((r) => r.period === p && n(r.chg_yoy) != null && Math.abs(n(r.chg_yoy)) < 100)
+      .map((r) => ({ label: r.country_name, value: n(r.chg_yoy), strong: r.country_iso3 === 'COL', color: n(r.chg_yoy) < 0 ? 'var(--color-ok)' : 'var(--color-bad)', extra: [['Moneda por USD', MC.f2(n(r.fx_usd))]] }))
+      .sort((a, b) => a.value - b.value);
+    MC.barH(el, { items, fmt: MC.signed1, unit: '%', label: 'Variación anual de la tasa de cambio, ' + MC.month(MC.date(p)), tipLabel: 'Var. a/a ' + MC.month(MC.date(p)) });
+  });
+
+  dash.draw('trmLine', (el) => {
+    if (MC.notReady(el, ['trm'])) return;
+    const v = dash.data('trm').data.map((r) => ({ x: MC.date(r.period), y: n(r.trm_avg), lo: n(r.trm_min), hi: n(r.trm_max) })).sort((a, b) => a.x - b.x);
+    MC.line(el, { label: 'TRM promedio mensual con rango mínimo y máximo', yFmt: MC.f0,
+      series: [{ name: 'TRM promedio mensual', color: MC.color(0), values: v, range: true }] });
+  });
+})();
+</script>
+
+<script>
+/* ===================== Política monetaria e IPC ===================== */
+(function () {
+  const n = MC.n;
+  const TARGET = { lo: 2, hi: 4 }; // rango meta BanRep: 3% ± 1
+  const mon = () => dash.data('monetary').data;
+  const ser = (rows, iso, f) => rows.filter((r) => r.country_iso3 === iso).map((r) => ({ x: MC.date(r.period), y: n(r[f]) })).sort((a, b) => a.x - b.x);
+
+  dash.draw('monCol', (el) => {
+    if (MC.notReady(el, ['monetary'])) return;
+    const rows = mon();
+    MC.line(el, { label: 'Tasa de política del Banco de la República frente a la inflación anual', unit: '%',
+      band: { ...TARGET, label: 'Rango meta 2%–4%' },
+      series: [
+        { name: 'Tasa BanRep', color: MC.color(0), values: ser(rows, 'COL', 'policy_rate'), width: 2.5 },
+        { name: 'Inflación anual', color: MC.color(1), values: ser(rows, 'COL', 'cpi_yoy') },
+      ] });
+  });
+
+  dash.draw('monReal', (el) => {
+    if (MC.notReady(el, ['monetary'])) return;
+    const rows = mon().filter((r) => n(r.real_rate_expost) != null);
+    const lastBy = d3.rollup(rows, (v) => v.sort((a, b) => (a.period < b.period ? 1 : -1))[0], (r) => r.country_iso3);
+    const items = Array.from(lastBy.values()).map((r) => ({ label: r.country_name, value: n(r.real_rate_expost), strong: r.country_iso3 === 'COL',
+      color: r.country_iso3 === 'COL' ? MC.color(0) : MC.muted,
+      extra: [['Tasa de política', MC.f2(n(r.policy_rate)) + '%'], ['Inflación', MC.f1(n(r.cpi_yoy)) + '%'], ['Mes', MC.month(MC.date(r.period))]] }))
+      .sort((a, b) => b.value - a.value);
+    MC.barH(el, { items, fmt: MC.signed1, unit: ' pp', label: 'Tasa real ex-post por país', tipLabel: 'Tasa real' });
+  });
+
+  dash.draw('cpiLine', (el) => {
+    if (MC.notReady(el, ['monetary'])) return;
+    const rows = mon();
+    MC.line(el, { label: 'Inflación anual de Colombia frente a Brasil, Chile, Perú y México', unit: '%',
+      band: { ...TARGET, label: 'Rango meta BanRep' },
+      series: [
+        { name: 'Colombia', color: MC.color(0), values: ser(rows, 'COL', 'cpi_yoy'), width: 2.5 },
+        { name: 'Brasil', color: MC.color(1), values: ser(rows, 'BRA', 'cpi_yoy'), width: 1.3 },
+        { name: 'Chile', color: MC.color(2), values: ser(rows, 'CHL', 'cpi_yoy'), width: 1.3 },
+        { name: 'Perú', color: MC.color(3), values: ser(rows, 'PER', 'cpi_yoy'), width: 1.3 },
+        { name: 'México', color: MC.color(4), values: ser(rows, 'MEX', 'cpi_yoy'), width: 1.3 },
+      ] });
+  });
+
+  dash.draw('cpiMom', (el) => {
+    if (MC.notReady(el, ['monetary'])) return;
+    const rows = mon().filter((r) => r.country_iso3 === 'COL' && n(r.cpi_mom) != null).sort((a, b) => (a.period < b.period ? -1 : 1)).slice(-24)
+      .map((r) => ({ cat: MC.month(MC.date(r.period)), v: n(r.cpi_mom) }));
+    MC.cols(el, { label: 'Variación mensual del IPC de Colombia', rows, unit: '%', yFmt: MC.f2,
+      keys: [{ key: 'v', name: 'Var. mensual', color: MC.color(1), colorFn: (v) => (v < 0 ? 'var(--color-ok)' : MC.color(1)) }] });
+  });
+})();
+</script>
+
+<script>
+/* ===================== Sectores y oferta / demanda ===================== */
+(function () {
+  const n = MC.n;
+  const sec = () => dash.data('sector').data;
+  const lastP = (rows) => d3.max(rows, (r) => r.period);
+  const td = (text) => { const c = document.createElement('td'); c.textContent = text; return c; };
+  const signedCell = (v, suffix) => { const c = td(v == null ? '—' : MC.signed1(v) + suffix); if (v != null) c.className = v < 0 ? 'mc-bad' : 'mc-good'; return c; };
+
+  dash.draw('secPeriod', (el) => { const d = dash.data('sector'); el.textContent = d.status === 'ok' && d.data.length ? MC.quarter(MC.date(lastP(d.data))) : '—'; });
+  dash.draw('demPeriod', (el) => { const d = dash.data('demand'); el.textContent = d.status === 'ok' && d.data.length ? MC.quarter(MC.date(lastP(d.data))) : '—'; });
+
+  dash.draw('secContrib', (el) => {
+    if (MC.notReady(el, ['sector'])) return;
+    const rows = sec(); const p = lastP(rows);
+    const items = rows.filter((r) => r.period === p).map((r) => ({ label: r.sector_name, value: n(r.contrib_pp),
+      color: n(r.contrib_pp) < 0 ? 'var(--color-bad)' : MC.color(0),
+      extra: [['Crec. real a/a', MC.signed1(n(r.growth_yoy)) + '%'], ['% del PIB', MC.f1(n(r.share_gdp_nom)) + '%']] }))
+      .sort((a, b) => b.value - a.value);
+    MC.barH(el, { items, fmt: MC.signed1, unit: ' pp', label: 'Contribución de cada rama al crecimiento anual del PIB', tipLabel: 'Contribución' });
+  });
+
+  dash.draw('secTable', (el) => {
+    const d = dash.data('sector');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const p = lastP(d.data);
+    const rows = d.data.filter((r) => r.period === p).sort((a, b) => n(b.share_gdp_nom) - n(a.share_gdp_nom));
+    el.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.sector_code) + ',' + encodeURIComponent(r.period);
+      tr.append(td(r.sector_name), td(MC.f1(n(r.share_gdp_nom)) + '%'), signedCell(n(r.growth_yoy), '%'), signedCell(n(r.contrib_pp), ''));
+      return tr;
+    }));
+  });
+
+  dash.draw('secHeat', (el) => {
+    if (MC.notReady(el, ['sector'])) return;
+    const rows = sec();
+    const cols = Array.from(new Set(rows.map((r) => r.period))).sort().slice(-12);
+    const map = new Map(rows.map((r) => [r.sector_code + '|' + r.period, n(r.growth_yoy)]));
+    const latest = cols[cols.length - 1];
+    const secs = Array.from(d3.group(rows.filter((r) => r.period === latest), (r) => r.sector_code).values()).map((v) => v[0])
+      .sort((a, b) => n(b.share_gdp_nom) - n(a.share_gdp_nom)).map((r) => ({ code: r.sector_code, label: r.sector_name }));
+    MC.heat(el, { label: 'Crecimiento real anual por rama en los últimos doce trimestres', rows: secs, cols,
+      colLabel: (c) => MC.quarter(MC.date(c)), value: (r, c) => (map.has(r.code + '|' + c) ? map.get(r.code + '|' + c) : null) });
+  });
+
+  const COMP = [
+    { key: 'P3HH', name: 'Consumo de los hogares' },
+    { key: 'P3GOV', name: 'Consumo del gobierno' },
+    { key: 'P51G', name: 'Inversión fija (FBCF)' },
+    { key: 'P6', name: 'Exportaciones' },
+    { key: 'P7', name: 'Importaciones (resta)' },
+  ];
+
+  dash.draw('demContrib', (el) => {
+    if (MC.notReady(el, ['demand'])) return;
+    const rows = dash.data('demand').data;
+    const periods = Array.from(new Set(rows.map((r) => r.period))).sort().slice(-16);
+    const get = (c, p) => { const r = rows.find((x) => x.component === c && x.period === p); return r ? n(c === 'B1GQ' ? r.growth_yoy : r.contrib_pp) : null; };
+    const data = periods.map((p) => { const o = { cat: MC.quarter(MC.date(p)), __line: get('B1GQ', p) }; COMP.forEach((c) => { o[c.key] = get(c.key, p); }); return o; });
+    MC.cols(el, { label: 'Contribución de consumo, inversión, exportaciones e importaciones al crecimiento del PIB', rows: data, unit: ' pp',
+      keys: COMP.map((c, i) => ({ key: c.key, name: c.name, color: MC.color(i) })), line: { name: 'PIB, crec. a/a', color: 'var(--color-fg)' } });
+  });
+
+  dash.draw('demTable', (el) => {
+    const d = dash.data('demand');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    const p = lastP(d.data);
+    const order = ['B1GQ', 'P3', 'P3HH', 'P3GOV', 'P5', 'P51G', 'P6', 'P7'];
+    const rows = d.data.filter((r) => r.period === p).sort((a, b) => order.indexOf(a.component) - order.indexOf(b.component));
+    el.replaceChildren(...rows.map((r) => {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.component) + ',' + encodeURIComponent(r.period);
+      tr.append(td(r.component_name), td(MC.f1(n(r.share_gdp_nom)) + '%'),
+        signedCell(n(r.growth_yoy), '%'), signedCell(n(r.contrib_pp), ''));
+      return tr;
+    }));
+  });
+})();
+</script>
+
+<script>
+/* ===================== Confianza ===================== */
+(function () {
+  const n = MC.n;
+  dash.draw('confLine', (el) => {
+    if (MC.notReady(el, ['confidence'])) return;
+    const rows = dash.data('confidence').data;
+    const ser = (iso, f) => rows.filter((r) => r.country_iso3 === iso && n(r[f]) != null).map((r) => ({ x: MC.date(r.period), y: n(r[f]) })).sort((a, b) => a.x - b.x);
+    MC.line(el, { label: 'Confianza del consumidor en Colombia, Brasil, Chile y México', ref: 100, height: 320,
+      series: [
+        { name: 'Colombia: consumidor', color: MC.color(0), values: ser('COL', 'cci'), width: 2.5 },
+        { name: 'Colombia: empresarial', color: MC.color(0), values: ser('COL', 'bci'), dash: true, width: 1.5 },
+        { name: 'Brasil', color: MC.color(1), values: ser('BRA', 'cci'), width: 1.3 },
+        { name: 'Chile', color: MC.color(2), values: ser('CHL', 'cci'), width: 1.3 },
+        { name: 'México', color: MC.color(4), values: ser('MEX', 'cci'), width: 1.3 },
+      ] });
+  });
+})();
+</script>

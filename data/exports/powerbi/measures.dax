@@ -1,0 +1,31 @@
+// ===================== Medidas DAX - Modelo Macro Colombia =====================
+// Tabla de hechos: fact_observation  |  Dims: dim_country, dim_indicator, dim_date, dim_sector
+Valor := SUM ( fact_observation[value] )
+
+Valor Último :=
+VAR UltimaFecha = CALCULATE ( MAX ( fact_observation[period] ) )
+RETURN CALCULATE ( [Valor], fact_observation[period] = UltimaFecha )
+
+Valor Año Anterior := CALCULATE ( [Valor], DATEADD ( dim_date[date], -1, YEAR ) )
+Var % a/a := DIVIDE ( [Valor] - [Valor Año Anterior], [Valor Año Anterior] )
+
+Tasa BanRep := CALCULATE ( [Valor], dim_indicator[indicator_id] = "POLICY_RATE", dim_country[country_iso3] = "COL" )
+Inflación a/a := CALCULATE ( [Valor], dim_indicator[indicator_id] = "CPI_YOY" )
+Tasa Real ex-post := CALCULATE ( [Valor], dim_indicator[indicator_id] = "POLICY_RATE" ) - [Inflación a/a]
+Meta Inflación := 3
+Brecha vs Meta := [Inflación a/a] - [Meta Inflación]
+
+PIB USD := CALCULATE ( [Valor], dim_indicator[indicator_id] = "GDP_USD" )
+Participación PIB Suramérica :=
+DIVIDE ( [PIB USD],
+         CALCULATE ( [PIB USD], ALL ( dim_country ), dim_country[region] = "Suramérica" ) )
+Ranking PIB :=
+RANKX ( FILTER ( ALL ( dim_country ), dim_country[region] = "Suramérica" ), [PIB USD], , DESC )
+Brecha Crecimiento vs Región :=
+CALCULATE ( [Valor], dim_indicator[indicator_id] = "GDP_GROWTH" )
+  - CALCULATE ( AVERAGEX ( FILTER ( ALL ( dim_country ), dim_country[region] = "Suramérica" ),
+                CALCULATE ( [Valor], dim_indicator[indicator_id] = "GDP_GROWTH" ) ) )
+
+IED USD mm := DIVIDE ( CALCULATE ( [Valor], dim_indicator[indicator_id] = "FDI_USD" ), 1e9 )
+TRM Promedio := CALCULATE ( AVERAGE ( fact_observation[value] ), dim_indicator[indicator_id] = "TRM" )
+Confianza Consumidor := CALCULATE ( [Valor], dim_indicator[indicator_id] = "CCI" )

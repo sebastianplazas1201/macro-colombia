@@ -1,0 +1,21 @@
+version: 2
+sources:
+  - name: core
+    schema: core
+    description: Observaciones versionadas (SCD2) cargadas por el pipeline de Dagster.
+    tables:
+      - name: observation_vintage
+        description: Cada valor publicado por una fuente, con su release y vigencia.
+  - name: meta
+    schema: meta
+    description: Metadatos y trazabilidad.
+    tables:
+      - name: source
+      - name: dataset
+      - name: indicator
+      - name: country
+      - name: sector
+      - name: source_release
+        description: Una fila por publicación extraída de una fuente (URL, marcador, hash, ruta del crudo).
+      - name: dq_result
+      - name: probe_log

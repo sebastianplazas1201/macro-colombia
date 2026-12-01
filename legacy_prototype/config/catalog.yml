@@ -1,0 +1,117 @@
+# =====================================================================
+#  Catálogo de metadatos del pipeline (ETL dirigido por metadatos)
+#  Agregar un indicador = agregar una entrada aquí. No se toca código.
+# =====================================================================
+
+project:
+  name: Panorama Macroeconómico Colombia vs. Suramérica
+  start_year: 2000
+  start_month: "2005-01"
+  start_quarter: "2005-Q1"
+
+countries:   # Suramérica + referencias
+  - {iso3: COL, iso2: CO, name: Colombia,   region: Suramérica, currency: COP, focus: true}
+  - {iso3: ARG, iso2: AR, name: Argentina,  region: Suramérica, currency: ARS}
+  - {iso3: BOL, iso2: BO, name: Bolivia,    region: Suramérica, currency: BOB}
+  - {iso3: BRA, iso2: BR, name: Brasil,     region: Suramérica, currency: BRL}
+  - {iso3: CHL, iso2: CL, name: Chile,      region: Suramérica, currency: CLP}
+  - {iso3: ECU, iso2: EC, name: Ecuador,    region: Suramérica, currency: USD}
+  - {iso3: GUY, iso2: GY, name: Guyana,     region: Suramérica, currency: GYD}
+  - {iso3: PRY, iso2: PY, name: Paraguay,   region: Suramérica, currency: PYG}
+  - {iso3: PER, iso2: PE, name: Perú,       region: Suramérica, currency: PEN}
+  - {iso3: SUR, iso2: SR, name: Surinam,    region: Suramérica, currency: SRD}
+  - {iso3: URY, iso2: UY, name: Uruguay,    region: Suramérica, currency: UYU}
+  - {iso3: VEN, iso2: VE, name: Venezuela,  region: Suramérica, currency: VES}
+  - {iso3: MEX, iso2: MX, name: México,     region: Referencia, currency: MXN}
+  - {iso3: LCN, iso2: ZJ, name: "América Latina y Caribe (agregado BM)", region: Agregado, currency: USD}
+
+sources:
+  WB:
+    name: Banco Mundial - World Development Indicators
+    url: https://api.worldbank.org/v2
+    license: CC BY 4.0
+  BIS:
+    name: Bank for International Settlements - Data Portal (SDMX)
+    url: https://stats.bis.org/api/v2
+    license: BIS terms of use
+  OECD:
+    name: OECD Data Explorer (SDMX) - Cuentas Nacionales trimestrales e indicadores de confianza
+    url: https://sdmx.oecd.org/public/rest
+    license: CC BY 4.0
+  DATOSGOV:
+    name: datos.gov.co (Superfinanciera) - TRM diaria
+    url: https://www.datos.gov.co/resource/32sa-8pi3.json
+    license: Datos abiertos Colombia
+
+# ---------------------------------------------------------------------
+# Indicadores anuales (Banco Mundial) - comparación regional
+# ---------------------------------------------------------------------
+wb_indicators:
+  - {code: NY.GDP.MKTP.CD,      id: GDP_USD,        name: PIB (USD corrientes),                 unit: USD,  topic: PIB}
+  - {code: NY.GDP.MKTP.KD.ZG,   id: GDP_GROWTH,     name: Crecimiento del PIB real,             unit: "%",  topic: PIB}
+  - {code: NY.GDP.PCAP.CD,      id: GDP_PC_USD,     name: PIB per cápita (USD corrientes),      unit: USD,  topic: PIB}
+  - {code: NY.GDP.PCAP.PP.CD,   id: GDP_PC_PPP,     name: PIB per cápita PPA (USD internac.),   unit: USD,  topic: PIB}
+  - {code: FP.CPI.TOTL.ZG,      id: CPI_ANNUAL,     name: Inflación anual (IPC promedio),       unit: "%",  topic: Inflación}
+  - {code: BX.KLT.DINV.CD.WD,   id: FDI_USD,        name: IED neta - entradas (USD),            unit: USD,  topic: IED}
+  - {code: BX.KLT.DINV.WD.GD.ZS,id: FDI_GDP,        name: IED neta - entradas (% PIB),          unit: "%",  topic: IED}
+  - {code: PA.NUS.FCRF,         id: FX_OFFICIAL,    name: Tasa de cambio oficial (LCU por USD), unit: LCU,  topic: Tasa de cambio}
+  - {code: NV.AGR.TOTL.ZS,      id: VA_AGR,         name: Agricultura (% PIB),                  unit: "%",  topic: Sectores}
+  - {code: NV.IND.TOTL.ZS,      id: VA_IND,         name: Industria incl. construcción (% PIB), unit: "%",  topic: Sectores}
+  - {code: NV.IND.MANF.ZS,      id: VA_MANUF,       name: Manufactura (% PIB),                  unit: "%",  topic: Sectores}
+  - {code: NV.SRV.TOTL.ZS,      id: VA_SERV,        name: Servicios (% PIB),                    unit: "%",  topic: Sectores}
+  - {code: NE.CON.PRVT.ZS,      id: DEM_HH,         name: Consumo de hogares (% PIB),           unit: "%",  topic: Demanda}
+  - {code: NE.CON.GOVT.ZS,      id: DEM_GOV,        name: Consumo del gobierno (% PIB),         unit: "%",  topic: Demanda}
+  - {code: NE.GDI.TOTL.ZS,      id: DEM_INV,        name: Formación bruta de capital (% PIB),   unit: "%",  topic: Demanda}
+  - {code: NE.EXP.GNFS.ZS,      id: DEM_EXP,        name: Exportaciones (% PIB),                unit: "%",  topic: Demanda}
+  - {code: NE.IMP.GNFS.ZS,      id: DEM_IMP,        name: Importaciones (% PIB),                unit: "%",  topic: Demanda}
+  - {code: SL.UEM.TOTL.ZS,      id: UNEMP,          name: Desempleo (% fuerza laboral, OIT),    unit: "%",  topic: Mercado laboral}
+
+# ---------------------------------------------------------------------
+# Indicadores mensuales BIS (SDMX) - política monetaria, IPC, FX
+# ---------------------------------------------------------------------
+bis_series:
+  - {flow: WS_CBPOL,    key: "M.{areas}",          id: POLICY_RATE, name: Tasa de política monetaria (fin de mes), unit: "%",   topic: Política monetaria}
+  - {flow: WS_LONG_CPI, key: "M.{areas}.771",      id: CPI_YOY,     name: Inflación anual IPC (mensual),          unit: "%",   topic: Inflación}
+  - {flow: WS_LONG_CPI, key: "M.{areas}.628",      id: CPI_INDEX,   name: Índice de precios al consumidor (2010=100), unit: idx, topic: Inflación}
+  - {flow: WS_XRU,      key: "M.{areas}..A",       id: FX_USD_AVG,  name: Tasa de cambio vs USD (promedio mensual), unit: LCU, topic: Tasa de cambio}
+
+# ---------------------------------------------------------------------
+# OECD - Cuentas nacionales trimestrales de Colombia (DANE vía OECD)
+# ---------------------------------------------------------------------
+oecd_qna:
+  flow: "OECD.SDD.NAD,DSD_NAMAIN1@DF_QNA,"
+  key: "Q.N.COL.........."       # N = sin desestacionalizar
+  activities:   # oferta (valor agregado por rama)
+    A:      Agropecuario, silvicultura y pesca
+    BTE_C:  Minas, electricidad, gas y agua
+    C:      Industria manufacturera
+    F:      Construcción
+    GTI:    Comercio, transporte y alojamiento
+    J:      Información y comunicaciones
+    K:      Actividades financieras y de seguros
+    L:      Actividades inmobiliarias
+    M_N:    Actividades profesionales y de apoyo
+    OTQ:    Administración pública, educación y salud
+    RTU:    Artes, entretenimiento y otros servicios
+    D21X31: Impuestos menos subvenciones
+  demand:       # demanda (gasto)
+    P3:    Consumo final total
+    P3HH:  Consumo de los hogares
+    P3GOV: Consumo del gobierno
+    P5:    Formación bruta de capital (incl. inventarios)
+    P51G:  Formación bruta de capital fijo
+    P6:   Exportaciones
+    P7:   Importaciones
+    B1GQ: PIB
+
+oecd_confidence:
+  flow: "OECD.SDD.STES,DSD_STES@DF_CLI,"
+  key: "COL+BRA+CHL+MEX.M.CCICP+BCICP........"
+  measures:
+    CCICP: {id: CCI, name: Índice de confianza del consumidor (OCDE, 100 = promedio LP), unit: idx}
+    BCICP: {id: BCI, name: Índice de confianza empresarial (OCDE, 100 = promedio LP),    unit: idx}
+
+# Meta de inflación del Banco de la República
+policy:
+  inflation_target: 3.0
+  target_band: 1.0

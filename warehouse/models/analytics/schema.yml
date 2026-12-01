@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: v_gdp_region
+    description: Colombia vs Suramérica - PIB, ranking, participación y crecimiento (anual, Banco Mundial).
+  - name: v_monetary
+    description: Tasa de política, inflación anual, variación mensual del IPC y tasa real (mensual, BIS).
+  - name: v_fdi
+    description: Inversión extranjera directa neta por país (anual, Banco Mundial).
+  - name: v_fx
+    description: Tasa de cambio vs USD - variación mensual, anual e índice base ene-2020 (BIS).
+  - name: v_trm_monthly
+    description: TRM mensual - promedio, mínimo, máximo y cierre (datos.gov.co).
+  - name: v_sector_quarterly
+    description: PIB por ramas - participación nominal, crecimiento real y contribución (DANE vía OCDE).
+  - name: v_demand_quarterly
+    description: Componentes del gasto - participación, crecimiento real y contribución (DANE vía OCDE).
+  - name: v_confidence
+    description: Confianza del consumidor y empresarial (OCDE, 100 = promedio de largo plazo).
+  - name: v_kpi_latest
+    description: Último dato de Colombia por indicador con su release de origen.
+  - name: v_national_accounts_check
+    description: Reconciliación contable usada por el asset check bloqueante.

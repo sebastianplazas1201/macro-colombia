@@ -1,0 +1,15 @@
+[project]
+name = "macro_pipeline"
+version = "1.0.0"
+requires-python = ">=3.11"
+
+[tool.dagster]
+module_name = "macro_pipeline.definitions"
+code_location_name = "macro_colombia"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["macro_pipeline"]

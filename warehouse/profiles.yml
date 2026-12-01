@@ -1,0 +1,18 @@
+# dev  = DuckDB local (localhost, sin servidores)
+# prod = PostgreSQL (docker-compose / nube). Cambiar con: dbt build --target prod
+macro_colombia:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('MACRO_WAREHOUSE', '../data/warehouse/macro.duckdb') }}"
+      threads: 1
+    prod:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'localhost') }}"
+      port: "{{ env_var('PGPORT', '5432') | int }}"
+      user: "{{ env_var('PGUSER', 'macro') }}"
+      password: "{{ env_var('PGPASSWORD', '') }}"
+      dbname: "{{ env_var('PGDATABASE', 'macro') }}"
+      schema: public
+      threads: 4

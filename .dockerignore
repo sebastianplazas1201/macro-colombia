@@ -1,0 +1,10 @@
+.venv
+**/__pycache__
+data
+logs
+legacy_prototype
+web/node_modules
+web/dist
+.dagster_home/*
+!.dagster_home/dagster.yaml
+.env
