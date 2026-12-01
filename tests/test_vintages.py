@@ -78,3 +78,12 @@ def test_all_records_ignores_logs(tmp_path, monkeypatch):
     (tmp_path / "_alerts.jsonl").write_text('{"at": "x", "message": "m"}\n')
     (tmp_path / "x.jsonl").write_text('{"release_id": "a", "status": "parsed"}\n')
     assert [r["release_id"] for r in releases.all_records()] == ["a"]
+
+
+def test_fingerprint_ignores_csv_row_order():
+    """Mismas filas en otro orden no es una publicación nueva; un valor distinto sí."""
+    from macro_pipeline.releases import fingerprint
+    a = b"H1,H2\nCOL,1\nBRA,2\n"
+    assert fingerprint(a, "csv") == fingerprint(b"H1,H2\nBRA,2\nCOL,1\n", "csv")
+    assert fingerprint(a, "csv") != fingerprint(b"H1,H2\nBRA,2\nCOL,9\n", "csv")
+    assert fingerprint(b'{"a":1}', "json") != fingerprint(b'{"a": 1}', "json")

@@ -96,6 +96,24 @@ def _append(rec: Release) -> None:
         fh.write(json.dumps(asdict(rec), ensure_ascii=False) + "\n")
 
 
+def fingerprint(content: bytes, ext: str) -> str:
+    """Huella del contenido para detectar publicaciones nuevas. En CSV ignora el orden de las filas
+    (la OCDE devuelve las mismas filas en distinto orden en cada consulta). El SHA-256 que se guarda
+    sigue siendo el del archivo crudo tal cual llegó."""
+    if ext == "csv":
+        lines = content.replace(b"\r\n", b"\n").split(b"\n")
+        body = sorted(l for l in lines[1:] if l.strip())
+        content = b"\n".join([lines[0], *body])
+    return hashlib.sha256(content).hexdigest()
+
+
+def _same_content(prev: dict, content: bytes, ext: str, sha: str) -> bool:
+    if prev["sha256"] == sha:
+        return True
+    raw = data_path(prev.get("raw_path"))
+    return bool(raw and raw.exists()) and fingerprint(raw.read_bytes(), ext) == fingerprint(content, ext)
+
+
 def ingest(spec: DatasetSpec, marker: str | None = None, detected_at: str | None = None) -> Release:
     """Descarga, versiona y normaliza un dataset. Idempotente por contenido."""
     ensure_dirs()
@@ -104,7 +122,7 @@ def ingest(spec: DatasetSpec, marker: str | None = None, detected_at: str | None
     sha = hashlib.sha256(fetched.content).hexdigest()
     prev = last_good(spec.dataset_id)
     ts = _now()
-    if prev and prev["sha256"] == sha:      # misma publicación: no se crea release nueva
+    if prev and _same_content(prev, fetched.content, spec.ext, sha):   # misma publicación: no se crea release nueva
         rec = Release(prev["release_id"], spec.dataset_id, spec.source_id, fetched.url, marker, detected,
                       ts.isoformat(timespec="seconds"), sha, prev["raw_path"], prev["silver_path"],
                       len(fetched.content), prev["rows"], "unchanged")
