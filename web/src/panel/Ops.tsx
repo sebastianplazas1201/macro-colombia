@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { ago, fmt, fmtDateTime, Row, useMeta, useReleases, useView } from "../api";
 import { EChart } from "../components/ChartCard";
+import { STATIC } from "../static";
 import { useRefresh } from "../story/hooks";
 import { countryColor, palette } from "../theme/echarts";
 import { Pane, Seg } from "./bits";
@@ -17,8 +18,8 @@ export function RefreshButton({ source, label }: { source: string; label?: strin
   const st = status?.state ?? "inactivo";
   return (
     <button className={`wheel-btn ${busy ? "busy" : ""} st-${st}`} onClick={trigger} disabled={busy}
-      title={error ?? "Pide al orquestador extraer ya esta fuente; la publicación llega sola por SSE"}>
-      <span className="wb-ico" aria-hidden>↻</span>{label ?? ""}<span className="st">{error ?? STATE_TEXT[st]}</span>
+      title={error ?? (STATIC ? "Abre el workflow en GitHub: «Run workflow» extrae todas las fuentes y republica en 3-5 min" : "Pide al orquestador extraer ya esta fuente; la publicación llega sola por SSE")}>
+      <span className="wb-ico" aria-hidden>↻</span>{label ?? ""}<span className="st">{error ?? (STATIC ? "Actualizar en GitHub ↗" : STATE_TEXT[st])}</span>
     </button>
   );
 }
@@ -103,7 +104,9 @@ export function Sources() {
             </tr>
           ))}</tbody>
         </table>
-        <p className="hint">↻ pide extraer ya una fuente (solo desde la red local). Cada extracción queda con su SHA-256, versión y checks; la web se actualiza sola.</p>
+        <p className="hint">{STATIC
+          ? "Versión publicada: GitHub Actions revisa todas las fuentes cada hora y republica si hubo cambios. ↻ abre el workflow para forzarlo (botón «Run workflow»)."
+          : "↻ pide extraer ya una fuente (solo desde la red local). Cada extracción queda con su SHA-256, versión y checks; la web se actualiza sola."}</p>
       </Pane>
       <Pane title="Bitácora de publicaciones" meta="cada fila es un archivo crudo inmutable" className="log-pane">
         <div className="log">

@@ -1,8 +1,9 @@
 import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
 import { Component, ReactNode, StrictMode, useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { fmt, useKpis } from "./api";
+import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { fmt, getJSON, useKpis } from "./api";
+import { NEUTRAL, STATIC } from "./static";
 import { Assistant } from "./components/Assistant";
 import { DrawerProvider } from "./components/Drawers";
 import { Metodologia } from "./pages";
@@ -24,6 +25,23 @@ function useLiveUpdates() {
   const [live, setLive] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
+    if (STATIC) {
+      // sin servidor: revisa cada 5 min si GitHub Actions publicó un snapshot nuevo
+      setLive(true);
+      let last: string | undefined;
+      const tick = async () => {
+        try {
+          // cada hora se republica aunque nada cambie: solo avisa si cambiaron las releases publicadas
+          const m = await getJSON<{ publication: { releases?: Record<string, unknown> } }>("/api/meta");
+          const t = JSON.stringify(m.publication.releases ?? {});
+          if (last && t && t !== last) { client.invalidateQueries(); setToast("Llegó una publicación nueva: las cifras ya están actualizadas"); setTimeout(() => setToast(null), 6000); }
+          last = t;
+        } catch { /* sin red: se reintenta */ }
+      };
+      tick();
+      const id = setInterval(tick, 5 * 60_000);
+      return () => clearInterval(id);
+    }
     const es = new EventSource("/api/events");
     es.addEventListener("hello", () => setLive(true));
     es.addEventListener("publication", () => {
@@ -103,7 +121,7 @@ function Shell() {
         ) : <StatusBar />}
       </div>
       <CommandPalette open={pal} onClose={() => setPal(false)} />
-      <Assistant />
+      {!STATIC && <Assistant />}
       {toast && <div className="toast" role="status">{toast}</div>}
     </div>
   );
@@ -116,12 +134,17 @@ class Safe extends Component<{ children: ReactNode }, { err: string | null }> {
   render() { return this.state.err ? <div className="state">Este módulo no pudo mostrarse: {this.state.err}</div> : this.props.children; }
 }
 
+// En GitHub Pages no hay servidor que redirija rutas: enlaces con # (…/macro-colombia/#/series?…)
+const Router = STATIC ? HashRouter : BrowserRouter;
+
+if (NEUTRAL) document.documentElement.setAttribute("data-brand", "neutral");
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={qc}>
-      <BrowserRouter>
+      <Router>
         <DrawerProvider><Shell /></DrawerProvider>
-      </BrowserRouter>
+      </Router>
     </QueryClientProvider>
   </StrictMode>,
 );

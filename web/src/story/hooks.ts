@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getJSON } from "../api";
+import { STATIC, workflowUrl } from "../static";
 
 /** Índice del paso de texto que está en el centro de la pantalla (scrollytelling).
  *  Observa cada paso en cuanto se monta (los pasos pueden aparecer después de cargar los datos). */
@@ -95,6 +96,7 @@ export function useRefresh(source: string) {
   }, [state, polling, client]);
   const trigger = async () => {
     setError(null);
+    if (STATIC) { const u = workflowUrl(); if (u) window.open(u, "_blank", "noopener"); return; }
     const r = await fetch(`/api/refresh/${source}`, { method: "POST" });
     if (!r.ok) { setError((await r.json().catch(() => ({}))).detail ?? `Error ${r.status}`); return; }
     client.setQueryData(["refresh", source], await r.json());

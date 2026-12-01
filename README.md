@@ -15,6 +15,16 @@ Fuentes oficiales ──► Sensores (Dagster) ──► Bronze (crudo + SHA-256
       Web React (SSE: se refresca sola)
 ```
 
+## Versión en línea (sin instalar nada)
+
+**https://sebastianplazas1201.github.io/macro-colombia/**: el mismo panel, abierto desde cualquier navegador.
+
+- GitHub Actions (`.github/workflows/publicar.yml`) revisa todas las fuentes **cada hora**, guarda en el repo las
+  publicaciones nuevas (con su trazabilidad) y republica la página. Una fuente caída no detiene a las demás.
+- Es una versión estática con tema neutro: los datos se exportan a JSON (`api/export_static.py`) y la web los lee
+  directamente (`VITE_STATIC=1`). El botón ↻ abre el workflow para forzar una actualización («Run workflow»).
+- El asistente de IA solo existe en la versión local: una página pública no puede guardar la clave de forma segura.
+
 ## En otro computador (lo más rápido)
 
 1. Instalar **Python 3.11, 3.12 o 3.13** (python.org o el portal de software de la empresa; en Windows marcar «Add python.exe to PATH»).

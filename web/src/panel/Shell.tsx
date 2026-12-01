@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ago, Row, useIndicators, useMeta } from "../api";
+import { NEUTRAL, STATIC } from "../static";
 import { countryColor } from "../theme/echarts";
 import { ALL_COUNTRIES, RANGES, usePanelState } from "./data";
 
@@ -20,7 +21,7 @@ function Icon({ d }: { d: string }) {
 export function Rail() {
   return (
     <nav className="apprail" aria-label="Módulos">
-      <NavLink to="/" className="apprail-logo" aria-label="Inicio" title="Espacio reservado para el logo oficial (portal de marca)">LOGO</NavLink>
+      <NavLink to="/" className="apprail-logo" aria-label="Inicio" title={NEUTRAL ? "Macro Colombia" : "Espacio reservado para el logo oficial (portal de marca)"}>{NEUTRAL ? "MC" : "LOGO"}</NavLink>
       {MODULES.map((m) => (
         <NavLink key={m.to} to={m.to} end={m.to === "/"} title={`${m.hint} · tecla ${m.key}`}>
           <Icon d={m.icon} /><span>{m.label}</span>
@@ -64,7 +65,7 @@ export function TopBar({ live, onPalette, themeToggle }: { live: boolean; onPale
       )}
       <div className="grow" />
       <span className={`livepill ${live ? "" : "off"}`} title={meta.data?.publication.published_at ?? ""}>
-        <i />{live ? "En vivo" : "Sin conexión"} · {ago(meta.data?.publication.published_at)}
+        <i />{STATIC ? "Se actualiza cada hora" : live ? "En vivo" : "Sin conexión"} · {ago(meta.data?.publication.published_at)}
       </span>
       {themeToggle}
     </header>

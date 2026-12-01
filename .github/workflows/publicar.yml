@@ -1,0 +1,98 @@
+# Actualiza los datos y publica el panel en GitHub Pages (versión estática, tema neutro).
+#  - Cada hora: revisa todas las fuentes; si hay publicaciones nuevas las guarda en el repo (trazabilidad).
+#  - «Run workflow» (botón ↻ del panel): lo mismo, cuando se quiera.
+#  - Cada push a main: republica la web con los cambios de código.
+name: Actualizar y publicar
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+
+permissions:
+  contents: write   # guardar las releases nuevas en data/
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: ${{ github.workspace }}/pipeline:${{ github.workspace }}
+      DAGSTER_HOME: ${{ github.workspace }}/.dagster_home
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Instalar dependencias
+        run: |
+          pip install -q -r requirements.txt
+          pip install -q -e pipeline
+          cd web && npm ci --no-audit --no-fund
+
+      - name: Preparar dbt
+        working-directory: warehouse
+        run: dbt parse --profiles-dir . --quiet
+
+      - name: Extraer fuentes y publicar
+        id: pipeline
+        # si algo falla se publica igual el último snapshot válido (queda la advertencia en el run)
+        continue-on-error: true
+        run: python -m macro_pipeline.ci
+
+      - name: Guardar publicaciones nuevas en el repositorio
+        if: steps.pipeline.outputs.nuevas != '' && steps.pipeline.outputs.nuevas != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -q -m "Datos: ${{ steps.pipeline.outputs.nuevas }} publicación(es) nueva(s) de las fuentes"
+          git pull -q --rebase origin main && git push -q origin HEAD:main
+
+      - name: Compilar la web (modo estático, tema neutro)
+        working-directory: web
+        env:
+          VITE_STATIC: "1"
+          VITE_BRAND: neutral
+          VITE_REPO: ${{ github.repository }}
+        run: |
+          npx tsc -b
+          npx vite build --base=/${{ github.event.repository.name }}/
+
+      - name: Exportar datos para la web
+        run: |
+          python -m api.export_static web/dist/data
+          cp web/dist/index.html web/dist/404.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

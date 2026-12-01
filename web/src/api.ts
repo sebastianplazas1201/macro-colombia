@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { STATIC, staticGet } from "./static";
 
 export type Row = Record<string, any>;
 
@@ -29,6 +30,7 @@ export interface Lineage {
 export class ApiError extends Error { constructor(public status: number, msg: string) { super(msg); } }
 
 export async function getJSON<T>(path: string): Promise<T> {
+  if (STATIC) return staticGet(path) as Promise<T>;
   const r = await fetch(path);
   if (!r.ok) {
     let detail = r.statusText;

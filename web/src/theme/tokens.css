@@ -88,3 +88,55 @@
   --peer-6: #6a6a6a;
   color-scheme: dark;
 }
+
+/* ---------- Tema neutro (versión pública en GitHub Pages: sin colores de marca) ----------
+   Paleta validada: distancia OKLab entre series ≥ 16 (visión normal) y ≥ 8,6 con deuteranopía,
+   protanopía y tritanopía, en claro y oscuro; contraste ≥ 3:1 sobre la superficie. */
+:root[data-brand="neutral"] {
+  --brand: #0f766e;
+  --brand-strong: #0d5f59;
+  --brand-soft: rgba(15, 118, 110, 0.10);
+  --accent-tangerine: #d97706;
+  --accent-yellow: #d97706;
+  --accent-rose: #7c3aed;
+  --accent-red: #9a3412;
+  --peer-1: #334155;
+  --peer-2: #111827;
+  --peer-3: #d97706;
+  --peer-4: #7c3aed;
+  --peer-5: #9a3412;
+  --peer-6: #94a3b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-brand="neutral"]:not([data-theme="light"]) {
+    --brand: #2dd4bf;
+    --brand-strong: #5eead4;
+    --brand-soft: rgba(45, 212, 191, 0.16);
+    --accent-tangerine: #fb923c;
+    --accent-yellow: #fb923c;
+    --accent-rose: #a78bfa;
+    --accent-red: #a3e635;
+    --peer-1: #e2e8f0;
+    --peer-2: #64748b;
+    --peer-3: #fb923c;
+    --peer-4: #a78bfa;
+    --peer-5: #a3e635;
+    --peer-6: #475569;
+  }
+}
+:root[data-brand="neutral"][data-theme="dark"] {
+  --brand: #2dd4bf;
+  --brand-strong: #5eead4;
+  --brand-soft: rgba(45, 212, 191, 0.16);
+  --accent-tangerine: #fb923c;
+  --accent-yellow: #fb923c;
+  --accent-rose: #a78bfa;
+  --accent-red: #a3e635;
+  --peer-1: #e2e8f0;
+  --peer-2: #64748b;
+  --peer-3: #fb923c;
+  --peer-4: #a78bfa;
+  --peer-5: #a3e635;
+  --peer-6: #475569;
+}
+:root[data-brand="neutral"] .apprail .apprail-logo { border-style: solid; background: var(--brand); color: #fff; }

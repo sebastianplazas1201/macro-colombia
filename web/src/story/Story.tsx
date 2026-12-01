@@ -4,6 +4,7 @@ import { ago, fmt, fmtMonth, fmtQuarter, Provenance, Row, useKpis, useMeta, useV
 import { EChart } from "../components/ChartCard";
 import { useDrawer } from "../components/Drawers";
 import { countryColor, palette } from "../theme/echarts";
+import { STATIC } from "../static";
 import { useActiveChapter, useActiveStep, useCountUp, useInView, useRefresh } from "./hooks";
 
 const CHAPTERS: [string, string][] = [
@@ -509,7 +510,7 @@ function Future() {
           <div style={{ flex: 1 }} />
           <button className={`wheel ${busy ? "busy" : ""}`} onClick={trigger} disabled={busy} title="Pide al orquestador extraer ya la última edición del FMI">
             <span className="disc">↻</span>
-            <span style={{ textAlign: "left" }}>Actualizar FMI<span className="st">{error ?? STATE_TEXT[status?.state ?? "inactivo"]}</span></span>
+            <span style={{ textAlign: "left" }}>Actualizar FMI<span className="st">{error ?? (STATIC ? "Ejecutar la actualización en GitHub ↗" : STATE_TEXT[status?.state ?? "inactivo"])}</span></span>
           </button>
         </div>
         <div className="proj-grid">
