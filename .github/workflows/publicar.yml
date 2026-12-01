@@ -60,12 +60,13 @@ jobs:
 
       - name: Guardar publicaciones nuevas en el repositorio
         if: steps.pipeline.outputs.nuevas != '' && steps.pipeline.outputs.nuevas != '0'
+        continue-on-error: true   # aunque falle el guardado, la página se publica igual
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git commit -q -m "Datos: ${{ steps.pipeline.outputs.nuevas }} publicación(es) nueva(s) de las fuentes"
-          git pull -q --rebase origin main && git push -q origin HEAD:main
+          git pull -q --rebase --autostash origin main && git push -q origin HEAD:main
 
       - name: Compilar la web (modo estático, tema neutro)
         working-directory: web
