@@ -3,7 +3,7 @@ import { Component, ReactNode, StrictMode, useCallback, useEffect, useState } fr
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { fmt, getJSON, useKpis } from "./api";
-import { NEUTRAL, STATIC } from "./static";
+import { AUTH, login, logout, NEUTRAL, resume, STATIC } from "./static";
 import { Assistant } from "./components/Assistant";
 import { DrawerProvider } from "./components/Drawers";
 import { Metodologia } from "./pages";
@@ -99,7 +99,7 @@ function Shell() {
     <div className={`app${story ? " is-story" : ""}`}>
       <Rail />
       <div className="app-main">
-        <TopBar live={live} onPalette={openPal} themeToggle={<ThemeToggle />} />
+        <TopBar live={live} onPalette={openPal} themeToggle={<><ThemeToggle />{AUTH && <button className="theme-btn" onClick={logout} title="Cerrar sesión">Salir</button>}</>} />
         {story && <Ticker />}
         <Routes>
           <Route path="/" element={<Safe><Monitor /></Safe>} />
@@ -139,12 +139,48 @@ const Router = STATIC ? HashRouter : BrowserRouter;
 
 if (NEUTRAL) document.documentElement.setAttribute("data-brand", "neutral");
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
+/** Pantalla de ingreso (solo versión publicada): descifra los datos con usuario y contraseña. */
+function Login({ onOk }: { onOk: () => void }) {
+  const [user, setUser] = useState("");
+  const [pass, setPass] = useState("");
+  const [remember, setRemember] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true); setErr(null);
+    try { if (await login(user, pass, remember)) onOk(); else setErr("Usuario o contraseña incorrectos"); }
+    catch (x) { setErr((x as Error).message); }
+    finally { setBusy(false); }
+  };
+  return (
+    <div className="login-bg">
+      <form className="login" onSubmit={submit}>
+        <div className="login-logo" title="Espacio reservado para el logo oficial (portal de marca)">LOGO</div>
+        <h1>Macro Colombia</h1>
+        <p>Panel macroeconómico de Colombia frente a Sudamérica</p>
+        <label>Usuario<input autoComplete="username" autoFocus value={user} onChange={(e) => setUser(e.target.value)} required /></label>
+        <label>Contraseña<input type="password" autoComplete="current-password" value={pass} onChange={(e) => setPass(e.target.value)} required /></label>
+        <label className="login-rem"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> Recordarme en este equipo</label>
+        {err && <div className="login-err" role="alert">{err}</div>}
+        <button type="submit" disabled={busy}>{busy ? "Verificando…" : "Ingresar"}</button>
+      </form>
+    </div>
+  );
+}
+
+function Gate() {
+  const [ok, setOk] = useState<boolean | null>(AUTH ? null : true);
+  useEffect(() => { if (AUTH) resume().then(setOk); }, []);
+  if (ok === null) return <div className="login-bg"><div className="state">Cargando…</div></div>;
+  if (!ok) return <Login onOk={() => setOk(true)} />;
+  return (
     <QueryClientProvider client={qc}>
       <Router>
         <DrawerProvider><Shell /></DrawerProvider>
       </Router>
     </QueryClientProvider>
-  </StrictMode>,
-);
+  );
+}
+
+createRoot(document.getElementById("root")!).render(<StrictMode><Gate /></StrictMode>);

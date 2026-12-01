@@ -1,4 +1,4 @@
-# Actualiza los datos y publica el panel en GitHub Pages (versión estática, tema neutro).
+# Actualiza los datos y publica el panel en GitHub Pages (versión estática, con ingreso).
 #  - Cada hora: revisa todas las fuentes; si hay publicaciones nuevas las guarda en el repo (trazabilidad).
 #  - «Run workflow» (botón ↻ del panel): lo mismo, cuando se quiera.
 #  - Cada push a main: republica la web con los cambios de código.
@@ -68,11 +68,11 @@ jobs:
           git commit -q -m "Datos: ${{ steps.pipeline.outputs.nuevas }} publicación(es) nueva(s) de las fuentes"
           git pull -q --rebase --autostash origin main && git push -q origin HEAD:main
 
-      - name: Compilar la web (modo estático, tema neutro)
+      - name: Compilar la web (modo estático, con ingreso)
         working-directory: web
         env:
           VITE_STATIC: "1"
-          VITE_BRAND: neutral
+          VITE_AUTH: "1"
           VITE_REPO: ${{ github.repository }}
         run: |
           npx tsc -b
@@ -82,6 +82,14 @@ jobs:
         run: |
           python -m api.export_static web/dist/data
           cp web/dist/index.html web/dist/404.html
+
+      - name: Cifrar los datos (solo se leen con usuario y contraseña)
+        # Usuario: variable SITE_USER. Contraseña: secreto SITE_PASSWORD (nunca en el repo).
+        # Si falta alguno, este paso falla y NO se publica: la página no queda abierta sin protección.
+        env:
+          SITE_USER: ${{ vars.SITE_USER }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: node web/scripts/encrypt-data.mjs web/dist/data
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

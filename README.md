@@ -21,8 +21,15 @@ Fuentes oficiales ──► Sensores (Dagster) ──► Bronze (crudo + SHA-256
 
 - GitHub Actions (`.github/workflows/publicar.yml`) revisa todas las fuentes **cada hora**, guarda en el repo las
   publicaciones nuevas (con su trazabilidad) y republica la página. Una fuente caída no detiene a las demás.
-- Es una versión estática con tema neutro: los datos se exportan a JSON (`api/export_static.py`) y la web los lee
-  directamente (`VITE_STATIC=1`). El botón ↻ abre el workflow para forzar una actualización («Run workflow»).
+- Es una versión estática: los datos se exportan a JSON (`api/export_static.py`) y la web los lee directamente
+  (`VITE_STATIC=1`). El botón ↻ abre el workflow para forzar una actualización («Run workflow»).
+- **Ingreso con usuario y contraseña** (`VITE_AUTH=1`): al publicar, `web/scripts/encrypt-data.mjs` cifra cada JSON
+  con AES-256-GCM y una clave derivada de `usuario:contraseña` (PBKDF2-SHA256, 600.000 iteraciones). Sin las
+  credenciales los archivos son ilegibles, aunque se descarguen directo. El usuario es la variable de Actions
+  `SITE_USER`; la contraseña es el secreto `SITE_PASSWORD` (nunca en el repo). Si falta el secreto, el workflow no publica.
+  Para cambiar la contraseña: `gh secret set SITE_PASSWORD` y «Run workflow»; las sesiones guardadas dejan de servir.
+- Límite: el repositorio es público, así que los datos crudos de `data/` siguen visibles en GitHub. El ingreso
+  protege la página, no el repositorio.
 - El asistente de IA solo existe en la versión local: una página pública no puede guardar la clave de forma segura.
 
 ## En otro computador (lo más rápido)

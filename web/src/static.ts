@@ -5,13 +5,71 @@ export const NEUTRAL = import.meta.env.VITE_BRAND === "neutral";
 export const REPO = (import.meta.env.VITE_REPO as string | undefined) ?? "";
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
+export const AUTH = STATIC && import.meta.env.VITE_AUTH === "1";
+
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
+
+/* ── Ingreso: los datos publicados van cifrados (AES-256-GCM) con una clave derivada de usuario:contraseña
+   (PBKDF2-SHA256, ver web/scripts/encrypt-data.mjs). Sin la clave correcta no se pueden leer. ── */
+const KEY_STORE = "mc-key";
+let dataKey: CryptoKey | null = null;
+const b64d = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const b64e = (u: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(u)));
+const store = {
+  get: () => { try { return sessionStorage.getItem(KEY_STORE) ?? localStorage.getItem(KEY_STORE); } catch { return null; } },
+  set: (v: string, remember: boolean) => { try { (remember ? localStorage : sessionStorage).setItem(KEY_STORE, v); } catch { /* sin almacenamiento */ } },
+  clear: () => { try { sessionStorage.removeItem(KEY_STORE); localStorage.removeItem(KEY_STORE); } catch { /* sin almacenamiento */ } },
+};
+const open = async (key: CryptoKey, buf: ArrayBuffer) => {
+  const u = new Uint8Array(buf);
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: u.slice(0, 12) }, key, u.slice(12));
+};
+const authInfo = () => fetch(`${BASE}/data/_auth.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => {
+  if (!r.ok) throw new Error("No se pudo contactar el sitio");
+  return r.json() as Promise<{ iter: number; salt: string; check: string }>;
+});
+async function verify(key: CryptoKey, check: string) {
+  try { return new TextDecoder().decode(await open(key, b64d(check).buffer)) === "macro-colombia-ok"; } catch { return false; }
+}
+
+/** Intenta reanudar la sesión guardada. Si la clave ya no sirve (se cambió la contraseña), la borra. */
+export async function resume(): Promise<boolean> {
+  if (!AUTH) return true;
+  const raw = store.get();
+  if (!raw) return false;
+  try {
+    const key = await crypto.subtle.importKey("raw", b64d(raw), "AES-GCM", false, ["decrypt"]);
+    if (await verify(key, (await authInfo()).check)) { dataKey = key; return true; }
+  } catch { /* clave inválida */ }
+  store.clear();
+  return false;
+}
+
+export async function login(user: string, pass: string, remember: boolean): Promise<boolean> {
+  const a = await authInfo();
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(`${user.trim().toLowerCase()}:${pass}`), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64d(a.salt), iterations: a.iter }, base,
+    { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+  if (!(await verify(key, a.check))) return false;
+  store.set(b64e(await crypto.subtle.exportKey("raw", key)), remember);
+  dataKey = key;
+  return true;
+}
+
+export function logout() { store.clear(); dataKey = null; cache.clear(); location.reload(); }
+
 const cache = new Map<string, Promise<Any>>();
 const load = (file: string, fresh = false) => {
   if (fresh) cache.delete(file);
   if (!cache.has(file)) {
     cache.set(file, fetch(`${BASE}/data/${file}${fresh ? `?t=${Date.now()}` : ""}`, { cache: fresh ? "no-store" : "default" })
-      .then((r) => { if (!r.ok) throw new Error(`Sin datos (${r.status})`); return r.json(); })
+      .then(async (r) => {
+        if (!r.ok) throw new Error(`Sin datos (${r.status})`);
+        if (!AUTH) return r.json();
+        if (!dataKey) throw new Error("Sesión cerrada");
+        try { return JSON.parse(new TextDecoder().decode(await open(dataKey, await r.arrayBuffer()))); }
+        catch { throw new Error("Los datos se publicaron con otra contraseña: vuelve a ingresar"); }
+      })
       .catch((e) => { cache.delete(file); throw e; }));
   }
   return cache.get(file)!;
