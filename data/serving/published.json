@@ -1,6 +1,6 @@
 {
- "published_at": "2026-12-09T23:29:51+00:00",
- "dagster_run_id": "b9aa6aab-96be-4ffa-93a0-847b99d8ca68",
+ "published_at": "2026-12-10T02:04:02+00:00",
+ "dagster_run_id": "d3d6f84f-fa16-4bf2-9231-ac1802e335dd",
  "releases": {
   "bis_cpi_index": {
    "release_id": "bis_cpi_index@20261126T225841Z",
@@ -27,8 +27,8 @@
    "extracted_at": "2026-11-26 23:31:13+00:00"
   },
   "oecd_confidence": {
-   "release_id": "oecd_confidence@20261209T232853Z",
-   "extracted_at": "2026-12-09 23:28:53+00:00"
+   "release_id": "oecd_confidence@20261210T020322Z",
+   "extracted_at": "2026-12-10 02:03:22+00:00"
   },
   "oecd_qna_col": {
    "release_id": "oecd_qna_col@20261201T192906Z",
