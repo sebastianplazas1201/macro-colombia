@@ -1,4 +1,8 @@
 indicator_id,indicator_name,unit,topic,freq,source_id,source_code,dataset_id,source_name,license
+GDP_USD,PIB (USD corrientes),USD,PIB,A,WB,NY.GDP.MKTP.CD,wb_gdp_usd,Banco Mundial - World Development Indicators,CC BY 4.0
+GDP_GROWTH,Crecimiento del PIB real,%,PIB,A,WB,NY.GDP.MKTP.KD.ZG,wb_gdp_growth,Banco Mundial - World Development Indicators,CC BY 4.0
+GDP_PC_USD,PIB per cápita (USD corrientes),USD,PIB,A,WB,NY.GDP.PCAP.CD,wb_gdp_pc_usd,Banco Mundial - World Development Indicators,CC BY 4.0
+GDP_PC_PPP,PIB per cápita PPA (USD internac.),USD,PIB,A,WB,NY.GDP.PCAP.PP.CD,wb_gdp_pc_ppp,Banco Mundial - World Development Indicators,CC BY 4.0
 CPI_ANNUAL,Inflación anual (IPC promedio),%,Inflación,A,WB,FP.CPI.TOTL.ZG,wb_cpi_annual,Banco Mundial - World Development Indicators,CC BY 4.0
 FDI_USD,IED neta - entradas (USD),USD,IED,A,WB,BX.KLT.DINV.CD.WD,wb_fdi_usd,Banco Mundial - World Development Indicators,CC BY 4.0
 FDI_GDP,IED neta - entradas (% PIB),%,IED,A,WB,BX.KLT.DINV.WD.GD.ZS,wb_fdi_gdp,Banco Mundial - World Development Indicators,CC BY 4.0
@@ -68,7 +72,3 @@ WEO_CA_GDP,"Cuenta corriente, % PIB (FMI WEO)",%,Proyecciones,A,IMF,BCA_NGDPD,im
 WEO_DEBT_GDP,"Deuda bruta del gobierno, % PIB (FMI WEO)",%,Proyecciones,A,IMF,GGXWDG_NGDP,imf_weo,Fondo Monetario Internacional - World Economic Outlook (SDMX),"© FMI, uso con atribución (términos imf.org/external/terms.htm)"
 WEO_LAST_ACTUAL,Último año observado (después = proyección FMI),año,Proyecciones,A,IMF,LATEST_ACTUAL_ANNUAL_DATA,imf_weo,Fondo Monetario Internacional - World Economic Outlook (SDMX),"© FMI, uso con atribución (términos imf.org/external/terms.htm)"
 TRM,"Tasa Representativa del Mercado (COP/USD, diaria)",COP,Tasa de cambio,D,DATOSGOV,32sa-8pi3,datosgov_trm,datos.gov.co (Superfinanciera) - TRM diaria,Datos abiertos Colombia
-GDP_USD,PIB (USD corrientes),USD,PIB,A,WB,NY.GDP.MKTP.CD,wb_gdp_usd,Banco Mundial - World Development Indicators,CC BY 4.0
-GDP_GROWTH,Crecimiento del PIB real,%,PIB,A,WB,NY.GDP.MKTP.KD.ZG,wb_gdp_growth,Banco Mundial - World Development Indicators,CC BY 4.0
-GDP_PC_USD,PIB per cápita (USD corrientes),USD,PIB,A,WB,NY.GDP.PCAP.CD,wb_gdp_pc_usd,Banco Mundial - World Development Indicators,CC BY 4.0
-GDP_PC_PPP,PIB per cápita PPA (USD internac.),USD,PIB,A,WB,NY.GDP.PCAP.PP.CD,wb_gdp_pc_ppp,Banco Mundial - World Development Indicators,CC BY 4.0
