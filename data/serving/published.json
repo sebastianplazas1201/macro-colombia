@@ -1,6 +1,6 @@
 {
- "published_at": "2026-12-16T12:01:29+00:00",
- "dagster_run_id": "9428622d-00c5-42fd-b533-7f04529ebb82",
+ "published_at": "2026-12-16T22:55:48+00:00",
+ "dagster_run_id": "927b5806-f820-4a7a-a231-7c080c6e235a",
  "releases": {
   "bis_cpi_index": {
    "release_id": "bis_cpi_index@20261126T225841Z",
@@ -19,8 +19,8 @@
    "extracted_at": "2026-12-10 11:00:26+00:00"
   },
   "datosgov_trm": {
-   "release_id": "datosgov_trm@20261215T214143Z",
-   "extracted_at": "2026-12-15 21:41:43+00:00"
+   "release_id": "datosgov_trm@20261216T225526Z",
+   "extracted_at": "2026-12-16 22:55:26+00:00"
   },
   "imf_weo": {
    "release_id": "imf_weo@20261126T233113Z",
@@ -63,16 +63,16 @@
    "extracted_at": "2026-11-26 22:58:45+00:00"
   },
   "wb_fdi_usd": {
-   "release_id": "wb_fdi_usd@20261126T225845Z",
-   "extracted_at": "2026-11-26 22:58:45+00:00"
+   "release_id": "wb_fdi_usd@20261216T225315Z",
+   "extracted_at": "2026-12-16 22:53:15+00:00"
   },
   "wb_fx_official": {
    "release_id": "wb_fx_official@20261126T225847Z",
    "extracted_at": "2026-11-26 22:58:47+00:00"
   },
   "wb_gdp_growth": {
-   "release_id": "wb_gdp_growth@20261126T225848Z",
-   "extracted_at": "2026-11-26 22:58:48+00:00"
+   "release_id": "wb_gdp_growth@20261216T225056Z",
+   "extracted_at": "2026-12-16 22:50:56+00:00"
   },
   "wb_gdp_pc_ppp": {
    "release_id": "wb_gdp_pc_ppp@20261126T225848Z",
