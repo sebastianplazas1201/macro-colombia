@@ -1,6 +1,6 @@
 {
- "published_at": "2026-12-17T07:28:01+00:00",
- "dagster_run_id": "f87b6b72-6f84-4294-9db0-71926380238f",
+ "published_at": "2026-12-17T09:18:53+00:00",
+ "dagster_run_id": "ba4a18d8-ed47-41ad-ae3c-c5bffeb595e8",
  "releases": {
   "bis_cpi_index": {
    "release_id": "bis_cpi_index@20261126T225841Z",
@@ -43,20 +43,20 @@
    "extracted_at": "2026-11-26 22:58:43+00:00"
   },
   "wb_dem_gov": {
-   "release_id": "wb_dem_gov@20261126T225844Z",
-   "extracted_at": "2026-11-26 22:58:44+00:00"
+   "release_id": "wb_dem_gov@20261217T091054Z",
+   "extracted_at": "2026-12-17 09:10:54+00:00"
   },
   "wb_dem_hh": {
-   "release_id": "wb_dem_hh@20261126T225844Z",
-   "extracted_at": "2026-11-26 22:58:44+00:00"
+   "release_id": "wb_dem_hh@20261217T090751Z",
+   "extracted_at": "2026-12-17 09:07:51+00:00"
   },
   "wb_dem_imp": {
    "release_id": "wb_dem_imp@20261126T225845Z",
    "extracted_at": "2026-11-26 22:58:45+00:00"
   },
   "wb_dem_inv": {
-   "release_id": "wb_dem_inv@20261126T225845Z",
-   "extracted_at": "2026-11-26 22:58:45+00:00"
+   "release_id": "wb_dem_inv@20261217T091705Z",
+   "extracted_at": "2026-12-17 09:17:05+00:00"
   },
   "wb_fdi_gdp": {
    "release_id": "wb_fdi_gdp@20261126T225845Z",
@@ -95,16 +95,16 @@
    "extracted_at": "2026-12-17 05:03:31+00:00"
   },
   "wb_va_ind": {
-   "release_id": "wb_va_ind@20261217T072525Z",
-   "extracted_at": "2026-12-17 07:25:25+00:00"
+   "release_id": "wb_va_ind@20261217T090449Z",
+   "extracted_at": "2026-12-17 09:04:49+00:00"
   },
   "wb_va_manuf": {
-   "release_id": "wb_va_manuf@20261217T072532Z",
-   "extracted_at": "2026-12-17 07:25:32+00:00"
+   "release_id": "wb_va_manuf@20261217T090457Z",
+   "extracted_at": "2026-12-17 09:04:57+00:00"
   },
   "wb_va_serv": {
-   "release_id": "wb_va_serv@20261126T225851Z",
-   "extracted_at": "2026-11-26 22:58:51+00:00"
+   "release_id": "wb_va_serv@20261217T090504Z",
+   "extracted_at": "2026-12-17 09:05:04+00:00"
   }
  }
 }
