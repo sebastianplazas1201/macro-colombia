@@ -1,6 +1,6 @@
 {
- "published_at": "2026-12-16T22:55:48+00:00",
- "dagster_run_id": "927b5806-f820-4a7a-a231-7c080c6e235a",
+ "published_at": "2026-12-17T01:21:59+00:00",
+ "dagster_run_id": "64038c57-4bb7-4c1f-bd21-a5b1588a1738",
  "releases": {
   "bis_cpi_index": {
    "release_id": "bis_cpi_index@20261126T225841Z",
@@ -63,16 +63,16 @@
    "extracted_at": "2026-11-26 22:58:45+00:00"
   },
   "wb_fdi_usd": {
-   "release_id": "wb_fdi_usd@20261216T225315Z",
-   "extracted_at": "2026-12-16 22:53:15+00:00"
+   "release_id": "wb_fdi_usd@20261217T011900Z",
+   "extracted_at": "2026-12-17 01:19:00+00:00"
   },
   "wb_fx_official": {
    "release_id": "wb_fx_official@20261126T225847Z",
    "extracted_at": "2026-11-26 22:58:47+00:00"
   },
   "wb_gdp_growth": {
-   "release_id": "wb_gdp_growth@20261216T225056Z",
-   "extracted_at": "2026-12-16 22:50:56+00:00"
+   "release_id": "wb_gdp_growth@20261217T011830Z",
+   "extracted_at": "2026-12-17 01:18:30+00:00"
   },
   "wb_gdp_pc_ppp": {
    "release_id": "wb_gdp_pc_ppp@20261126T225848Z",
