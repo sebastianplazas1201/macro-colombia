@@ -1,6 +1,6 @@
 {
- "published_at": "2026-12-17T05:17:30+00:00",
- "dagster_run_id": "223280cf-0461-475a-8a47-788deed67624",
+ "published_at": "2026-12-17T06:02:10+00:00",
+ "dagster_run_id": "349667cf-7343-4a57-8ffb-c55b5f3e8c84",
  "releases": {
   "bis_cpi_index": {
    "release_id": "bis_cpi_index@20261126T225841Z",
@@ -99,8 +99,8 @@
    "extracted_at": "2026-12-17 05:09:39+00:00"
   },
   "wb_va_manuf": {
-   "release_id": "wb_va_manuf@20261126T225850Z",
-   "extracted_at": "2026-11-26 22:58:50+00:00"
+   "release_id": "wb_va_manuf@20261217T055721Z",
+   "extracted_at": "2026-12-17 05:57:21+00:00"
   },
   "wb_va_serv": {
    "release_id": "wb_va_serv@20261126T225851Z",
